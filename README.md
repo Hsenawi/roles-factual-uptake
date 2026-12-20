@@ -45,7 +45,7 @@ planning notes. Home-directory paths in scripts and trails were replaced by `use
    `python ttr/analyze_pairs.py --tag=_64 outputs/defense_qwen4b_v2 B64 D164 D264`, which rewrites
    `outputs/defense_qwen4b_v2/analysis_pairs_64.csv` with identical content (the bootstrap seed is fixed).
    The analyses need only Python with numpy and pandas, no GPU and no models.
-3. Regenerating replies needs the public checkpoints at the revisions pinned in the `run_*.sh` scripts and a GPU with 8 GB of memory.
+3. Regenerating replies needs the public checkpoints named in the `run_*.sh` scripts and a GPU with 8 GB of memory.
 
 ## Not included
 
