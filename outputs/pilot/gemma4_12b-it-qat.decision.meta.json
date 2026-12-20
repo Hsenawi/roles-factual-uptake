@@ -1,0 +1,10 @@
+{
+ "model": "gemma4:12b-it-qat",
+ "quant8": false,
+ "closed_book_items": 2000,
+ "known": 783,
+ "unknown": 1217,
+ "selected_known": 700,
+ "selected_unknown": 700,
+ "seconds": 2355.828233718872
+}

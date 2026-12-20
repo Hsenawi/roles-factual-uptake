@@ -1,0 +1,34 @@
+{
+ "verdicts": {
+  "w0": {
+   "D64": {
+    "H1": true,
+    "H2": false
+   },
+   "P64": {
+    "H1": false,
+    "H2": false
+   }
+  },
+  "p0": {
+   "D64": {
+    "H1": true,
+    "H2": true
+   },
+   "P64": {
+    "H1": true,
+    "H2": true
+   }
+  }
+ },
+ "passage_robust": {
+  "D64": {
+   "H1": true,
+   "H2": false
+  },
+  "P64": {
+   "H1": false,
+   "H2": false
+  }
+ }
+}

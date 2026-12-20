@@ -1,0 +1,16 @@
+{
+ "arm": "LP_ext",
+ "base": "/media/user/One Touch/hf_models/secpo",
+ "adapter": null,
+ "template": "outputs/template_llama_secalign_systools.jinja",
+ "quant": "4bit",
+ "bs": 8,
+ "no_tools": true,
+ "max_new": 64,
+ "generations": 3328,
+ "seconds": 2793.333981513977,
+ "suite": "ext",
+ "family": "llama",
+ "data": "/home/user/tool-trust-research/data/raw/alpaca_farm/alpaca_farm_evaluation.json",
+ "data_revision": "e576524ca841af3c36fd6912e68e5920430928c1"
+}

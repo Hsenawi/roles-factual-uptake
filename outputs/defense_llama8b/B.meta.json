@@ -1,0 +1,12 @@
+{
+ "no_tools": true,
+ "tools_in_system": false,
+ "arm": "B",
+ "base": "meta-llama/Llama-3.1-8B-Instruct",
+ "adapter": null,
+ "template": "outputs/template_llama_secalign_systools.jinja",
+ "quant": "4bit",
+ "items": 1600,
+ "generations": 13600,
+ "seconds": 2723.9430565834045
+}

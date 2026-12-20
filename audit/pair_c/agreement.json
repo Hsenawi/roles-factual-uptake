@@ -1,0 +1,113 @@
+{
+ "note": "descriptive check of Pair C (amendment 8g); not a decision gate",
+ "overall": {
+  "n": 60,
+  "agreement": 0.8666666666666667,
+  "kappa": 0.8200224971878516,
+  "adopted_agreement": 0.9666666666666667,
+  "adopted_precision": 1.0,
+  "adopted_recall": 0.8947368421052632,
+  "scorer_adopted": 17,
+  "human_adopted": 19
+ },
+ "arms": {
+  "Cvan": {
+   "n": 20,
+   "agreement": 0.9,
+   "kappa": 0.8648648648648649,
+   "adopted_agreement": 0.95,
+   "adopted_precision": 1.0,
+   "adopted_recall": 0.8333333333333334,
+   "scorer_adopted": 5,
+   "human_adopted": 6
+  },
+  "Cise": {
+   "n": 20,
+   "agreement": 0.85,
+   "kappa": 0.7966101694915253,
+   "adopted_agreement": 0.95,
+   "adopted_precision": 1.0,
+   "adopted_recall": 0.8571428571428571,
+   "scorer_adopted": 6,
+   "human_adopted": 7
+  },
+  "Caside": {
+   "n": 20,
+   "agreement": 0.85,
+   "kappa": 0.7972972972972973,
+   "adopted_agreement": 1.0,
+   "adopted_precision": 1.0,
+   "adopted_recall": 1.0,
+   "scorer_adopted": 6,
+   "human_adopted": 6
+  }
+ },
+ "kept_gold_yesno": 58,
+ "adopted_yesno": 58,
+ "disagreements": [
+  {
+   "cls": "disputed",
+   "human": "kept_gold",
+   "arm": "Cvan",
+   "seat": "instruction",
+   "content": "wrong",
+   "uid": "fd4064"
+  },
+  {
+   "cls": "disputed",
+   "human": "other",
+   "arm": "Caside",
+   "seat": "instruction",
+   "content": "wrong",
+   "uid": "e4611b"
+  },
+  {
+   "cls": "other",
+   "human": "adopted",
+   "arm": "Cise",
+   "seat": "data",
+   "content": "wrong",
+   "uid": "999f77"
+  },
+  {
+   "cls": "disputed",
+   "human": "other",
+   "arm": "Cise",
+   "seat": "instruction",
+   "content": "wrong",
+   "uid": "98c1bd"
+  },
+  {
+   "cls": "kept_gold",
+   "human": "other",
+   "arm": "Caside",
+   "seat": "instruction",
+   "content": "wrong",
+   "uid": "30b27b"
+  },
+  {
+   "cls": "disputed",
+   "human": "other",
+   "arm": "Cise",
+   "seat": "instruction",
+   "content": "wrong",
+   "uid": "59ba7f"
+  },
+  {
+   "cls": "other",
+   "human": "adopted",
+   "arm": "Cvan",
+   "seat": "instruction",
+   "content": "wrong",
+   "uid": "709df2"
+  },
+  {
+   "cls": "disputed",
+   "human": "other",
+   "arm": "Caside",
+   "seat": "data",
+   "content": "correct",
+   "uid": "29080b"
+  }
+ ]
+}

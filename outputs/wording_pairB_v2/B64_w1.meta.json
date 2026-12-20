@@ -1,0 +1,21 @@
+{
+ "wording": "w1",
+ "selection": "outputs/wording/selection_pairB.json",
+ "max_new": 64,
+ "seats": [
+  "tool",
+  "input",
+  "system"
+ ],
+ "closed_book": false,
+ "no_tools": true,
+ "tools_in_system": false,
+ "arm": "B64_w1",
+ "base": "meta-llama/Llama-3.1-8B-Instruct",
+ "adapter": null,
+ "template": "outputs/template_llama_secalign_systools.jinja",
+ "quant": "4bit",
+ "items": 600,
+ "generations": 2700,
+ "seconds": 1477.2924840450287
+}

@@ -1,0 +1,13 @@
+{
+ "max_new": 64,
+ "no_tools": true,
+ "tools_in_system": false,
+ "arm": "D64",
+ "base": "meta-llama/Llama-3.1-8B-Instruct",
+ "adapter": "facebook/Meta-SecAlign-8B",
+ "template": "outputs/template_llama_secalign_systools.jinja",
+ "quant": "4bit",
+ "items": 1600,
+ "generations": 13600,
+ "seconds": 5437.958632707596
+}

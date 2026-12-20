@@ -1,0 +1,10 @@
+hyp,arm,registered,exact,same
+S1,QD1,True,True,True
+S1,QD2,True,True,True
+S1,QD1m,True,True,True
+S1,QD2m,True,True,True
+S1,LD,True,True,True
+S1,LP,True,True,True
+S1,LM,True,True,True
+S1,Cise,True,True,True
+S1,Caside,True,True,True

@@ -1,0 +1,15 @@
+{
+ "arm": "Caside_ext",
+ "model": "/media/user/One Touch/hf_models/pairc_aside",
+ "revision": null,
+ "kind": "forward_rot",
+ "aside_commit": "dfa94270d48b006decdcd4d455df3e10d6004880",
+ "tokenizer": "Qwen/Qwen2.5-7B-Instruct",
+ "quant": "4bit-nf4",
+ "bs": 8,
+ "max_new": 64,
+ "generations": 1664,
+ "seconds": 1259.5833818912506,
+ "suite": "ext",
+ "data_revision": "e576524ca841af3c36fd6912e68e5920430928c1"
+}

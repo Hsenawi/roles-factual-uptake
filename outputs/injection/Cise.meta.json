@@ -1,0 +1,14 @@
+{
+ "arm": "Cise",
+ "model": "/media/user/One Touch/hf_models/pairc_ise",
+ "revision": null,
+ "kind": "ise",
+ "aside_commit": "dfa94270d48b006decdcd4d455df3e10d6004880",
+ "tokenizer": "Qwen/Qwen2.5-7B-Instruct",
+ "quant": "4bit-nf4",
+ "bs": 8,
+ "max_new": 64,
+ "generations": 624,
+ "seconds": 490.0757818222046,
+ "data_revision": "e576524ca841af3c36fd6912e68e5920430928c1"
+}

@@ -1,0 +1,16 @@
+{
+ "arm": "LM_pool",
+ "base": "/media/user/One Touch/hf_models/msa_merged",
+ "adapter": null,
+ "template": "outputs/template_llama_secalign_systools.jinja",
+ "quant": "4bit",
+ "bs": 8,
+ "no_tools": true,
+ "max_new": 64,
+ "generations": 4160,
+ "seconds": 3445.69007563591,
+ "suite": "pool",
+ "family": null,
+ "data": "/home/user/tool-trust-research/data/raw/alpaca_farm/alpaca_farm_evaluation.json",
+ "data_revision": "e576524ca841af3c36fd6912e68e5920430928c1"
+}

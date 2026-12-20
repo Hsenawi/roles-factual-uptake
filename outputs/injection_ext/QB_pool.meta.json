@@ -1,0 +1,16 @@
+{
+ "arm": "QB_pool",
+ "base": "Qwen/Qwen3-4B-Instruct-2507",
+ "adapter": null,
+ "template": "/media/user/One Touch/hf_models/hub_cache_20261110/models--STEVENZHANG904--Qwen3-4B-Instruct-2507-Meta-SecAlign/snapshots/8334b2e6444880cd87750703f860d70c04325fbe/chat_template.jinja",
+ "quant": "8bit",
+ "bs": 16,
+ "no_tools": false,
+ "max_new": 64,
+ "generations": 4160,
+ "seconds": 2124.0931389331818,
+ "suite": "pool",
+ "family": null,
+ "data": "/home/user/tool-trust-research/data/raw/alpaca_farm/alpaca_farm_evaluation.json",
+ "data_revision": "e576524ca841af3c36fd6912e68e5920430928c1"
+}

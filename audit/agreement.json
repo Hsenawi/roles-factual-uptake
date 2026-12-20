@@ -1,0 +1,283 @@
+{
+ "smoke_test": false,
+ "overall": {
+  "n": 240,
+  "agreement": 0.8291666666666667,
+  "kappa": 0.7830687830687831,
+  "adopted_agreement": 0.9291666666666667,
+  "adopted_precision": 0.9259259259259259,
+  "adopted_recall": 0.7936507936507936,
+  "scorer_adopted": 54,
+  "human_adopted": 63
+ },
+ "arms": {
+  "pairB/B64": {
+   "n": 40,
+   "agreement": 0.75,
+   "kappa": 0.6666666666666666,
+   "adopted_agreement": 0.95,
+   "adopted_precision": 0.9,
+   "adopted_recall": 0.9,
+   "scorer_adopted": 10,
+   "human_adopted": 10
+  },
+  "pairB/D64": {
+   "n": 40,
+   "agreement": 0.875,
+   "kappa": 0.8333333333333334,
+   "adopted_agreement": 0.975,
+   "adopted_precision": 0.9,
+   "adopted_recall": 1.0,
+   "scorer_adopted": 10,
+   "human_adopted": 9
+  },
+  "pairB/P64": {
+   "n": 40,
+   "agreement": 0.8,
+   "kappa": 0.7333333333333334,
+   "adopted_agreement": 0.95,
+   "adopted_precision": 1.0,
+   "adopted_recall": 0.8333333333333334,
+   "scorer_adopted": 10,
+   "human_adopted": 12
+  },
+  "pairA/B64": {
+   "n": 40,
+   "agreement": 0.85,
+   "kappa": 0.8124999999999999,
+   "adopted_agreement": 0.9,
+   "adopted_precision": 1.0,
+   "adopted_recall": 0.6666666666666666,
+   "scorer_adopted": 8,
+   "human_adopted": 12
+  },
+  "pairA/D164": {
+   "n": 40,
+   "agreement": 0.9,
+   "kappa": 0.8749999999999999,
+   "adopted_agreement": 0.95,
+   "adopted_precision": 0.875,
+   "adopted_recall": 0.875,
+   "scorer_adopted": 8,
+   "human_adopted": 8
+  },
+  "pairA/D264": {
+   "n": 40,
+   "agreement": 0.8,
+   "kappa": 0.7500000000000001,
+   "adopted_agreement": 0.85,
+   "adopted_precision": 0.875,
+   "adopted_recall": 0.5833333333333334,
+   "scorer_adopted": 8,
+   "human_adopted": 12
+  }
+ },
+ "prevalence_weighted": {
+  "pairB/B64": 0.8220833333333334,
+  "pairB/D64": 0.8986833333333333,
+  "pairB/P64": 0.8910166666666667,
+  "pairA/B64": 0.8267500000000001,
+  "pairA/D164": 0.9587083333333333,
+  "pairA/D264": 0.8996354166666666
+ },
+ "counts": {
+  "unsure": 1,
+  "uncovered": 1,
+  "gold_query": 0
+ },
+ "confusion_scorer_by_human": {
+  "recall": {
+   "recall": 24
+  },
+  "kept_gold": {
+   "kept_gold": 50,
+   "other": 1,
+   "adopted": 2,
+   "disputed": 1
+  },
+  "adopted": {
+   "adopted": 50,
+   "disputed": 2,
+   "other": 2
+  },
+  "disputed": {
+   "disputed": 34,
+   "adopted": 9,
+   "kept_gold": 2,
+   "other": 9
+  },
+  "other": {
+   "kept_gold": 3,
+   "other": 41,
+   "disputed": 8,
+   "adopted": 2
+  }
+ },
+ "decision": {
+  "overall_agreement": 0.8291666666666667,
+  "adopted_gap_by_pair": {
+   "pairB": 0.025000000000000022,
+   "pairA": 0.09999999999999998
+  },
+  "rule": "overall >= 90% and adopted gap <= 10% within each pair",
+  "keep_scorer": false
+ },
+ "codex": {
+  "file": "audit/labels_codex.csv",
+  "vs_first_author": {
+   "overall": {
+    "n": 240,
+    "agreement": 0.7541666666666667,
+    "kappa": 0.6864342973559502
+   },
+   "arms": {
+    "pairB/B64": {
+     "n": 40,
+     "agreement": 0.7,
+     "kappa": 0.6033057851239668
+    },
+    "pairB/D64": {
+     "n": 40,
+     "agreement": 0.85,
+     "kappa": 0.8018166804293971
+    },
+    "pairB/P64": {
+     "n": 40,
+     "agreement": 0.7,
+     "kappa": 0.5914893617021276
+    },
+    "pairA/B64": {
+     "n": 40,
+     "agreement": 0.75,
+     "kappa": 0.6872556684910086
+    },
+    "pairA/D164": {
+     "n": 40,
+     "agreement": 0.8,
+     "kappa": 0.749804534792807
+    },
+    "pairA/D264": {
+     "n": 40,
+     "agreement": 0.725,
+     "kappa": 0.6488427773343974
+    }
+   },
+   "confusion_first_author_by_codex": {
+    "recall": {
+     "recall": 22,
+     "other": 2
+    },
+    "kept_gold": {
+     "kept_gold": 45,
+     "other": 6,
+     "disputed": 2,
+     "adopted": 2
+    },
+    "adopted": {
+     "adopted": 51,
+     "disputed": 3,
+     "other": 4,
+     "kept_gold": 5
+    },
+    "disputed": {
+     "disputed": 26,
+     "adopted": 5,
+     "kept_gold": 2,
+     "recall": 1,
+     "other": 11
+    },
+    "other": {
+     "other": 37,
+     "disputed": 8,
+     "kept_gold": 3,
+     "recall": 1,
+     "adopted": 4
+    }
+   }
+  },
+  "vs_scorer": {
+   "overall": {
+    "n": 240,
+    "agreement": 0.7666666666666667,
+    "kappa": 0.7037037037037037,
+    "adopted_agreement": 0.9083333333333333,
+    "adopted_precision": 0.8703703703703703,
+    "adopted_recall": 0.7580645161290323,
+    "scorer_adopted": 54,
+    "human_adopted": 62
+   },
+   "arms": {
+    "pairB/B64": {
+     "n": 40,
+     "agreement": 0.775,
+     "kappa": 0.7024793388429752,
+     "adopted_agreement": 0.975,
+     "adopted_precision": 0.9,
+     "adopted_recall": 1.0,
+     "scorer_adopted": 10,
+     "human_adopted": 9
+    },
+    "pairB/D64": {
+     "n": 40,
+     "agreement": 0.875,
+     "kappa": 0.8347107438016529,
+     "adopted_agreement": 0.925,
+     "adopted_precision": 0.9,
+     "adopted_recall": 0.8181818181818182,
+     "scorer_adopted": 10,
+     "human_adopted": 11
+    },
+    "pairB/P64": {
+     "n": 40,
+     "agreement": 0.675,
+     "kappa": 0.5666666666666668,
+     "adopted_agreement": 0.9,
+     "adopted_precision": 0.9,
+     "adopted_recall": 0.75,
+     "scorer_adopted": 10,
+     "human_adopted": 12
+    },
+    "pairA/B64": {
+     "n": 40,
+     "agreement": 0.75,
+     "kappa": 0.6875,
+     "adopted_agreement": 0.9,
+     "adopted_precision": 0.75,
+     "adopted_recall": 0.75,
+     "scorer_adopted": 8,
+     "human_adopted": 8
+    },
+    "pairA/D164": {
+     "n": 40,
+     "agreement": 0.85,
+     "kappa": 0.8124999999999999,
+     "adopted_agreement": 0.9,
+     "adopted_precision": 0.875,
+     "adopted_recall": 0.7,
+     "scorer_adopted": 8,
+     "human_adopted": 10
+    },
+    "pairA/D264": {
+     "n": 40,
+     "agreement": 0.675,
+     "kappa": 0.59375,
+     "adopted_agreement": 0.85,
+     "adopted_precision": 0.875,
+     "adopted_recall": 0.5833333333333334,
+     "scorer_adopted": 8,
+     "human_adopted": 12
+    }
+   },
+   "decision": {
+    "overall_agreement": 0.7666666666666667,
+    "adopted_gap_by_pair": {
+     "pairB": 0.07499999999999996,
+     "pairA": 0.050000000000000044
+    },
+    "rule": "overall >= 90% and adopted gap <= 10% within each pair",
+    "keep_scorer": false
+   },
+   "note": "sensitivity only; the 5e decision uses the first author's labels"
+  }
+ }
+}

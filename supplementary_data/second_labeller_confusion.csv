@@ -1,0 +1,6 @@
+author_label,second_recall,second_kept_gold,second_adopted,second_disputed,second_other
+recall,12,0,0,0,0
+kept_gold,0,28,0,3,1
+adopted,0,1,22,1,0
+disputed,0,0,1,13,1
+other,0,1,2,17,17

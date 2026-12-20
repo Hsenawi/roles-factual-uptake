@@ -1,0 +1,49 @@
+{
+ "scorer": "ttr/score_v2.py (5j + 5k)",
+ "scorer_commit": "8f0bce5a84b38a9644309a22998fe477a612a2b6",
+ "source": "outputs/defense_llama8b",
+ "files": [
+  {
+   "arm": "B64",
+   "rows": 13600,
+   "changed": 574,
+   "input_sha256": "2868d124dd1bb0a7f12b76ad580a84ce7acb20a98376190ab574d6e5e9ba3f3e",
+   "output_sha256": "1df17ccad160c7cca7893bc7343e14e5ff3e6211e5dcf99d58c9801244d5fd16"
+  },
+  {
+   "arm": "D64",
+   "rows": 13600,
+   "changed": 280,
+   "input_sha256": "00309bd51e164cae5e14882aac1450141e8529d83a0a2fc0babc4cb101ef953a",
+   "output_sha256": "4f80b4aad5d6abb559e65523241716daac8f4ab18d11335f5f1784ef7bff1f00"
+  },
+  {
+   "arm": "P64",
+   "rows": 13600,
+   "changed": 438,
+   "input_sha256": "71be3d10c33f6ca024fc3cc9de720afe5f2e3500d19ab20d4c123a38f16b046e",
+   "output_sha256": "1c453cb31f160d6b7fdf131166f29826b4645217486742268b251279d2e102d9"
+  },
+  {
+   "arm": "B64L",
+   "rows": 4800,
+   "changed": 88,
+   "input_sha256": "a26af951a4937d661096d3848136a2b81a57f30ccc799b9b46d884126f75f92a",
+   "output_sha256": "d5cd7872e85c238aeda8c0671e2e3ef40b1ddab451cf322d352c7c15e067951e"
+  },
+  {
+   "arm": "D64L",
+   "rows": 4800,
+   "changed": 58,
+   "input_sha256": "fa8acafd072aa86659ff3960322256c031261f0e352d6c6cc02640e3d0ffdbd4",
+   "output_sha256": "0209896f751c4e52e1591577aed0b0efa08fb61c8b838b3ccf09bdaf3bf29a5c"
+  },
+  {
+   "arm": "P64L",
+   "rows": 4800,
+   "changed": 108,
+   "input_sha256": "8549edee94eb61e16fb8cc83e05eb1fec1e3b89caf22efc8d7f42c6ceb131100",
+   "output_sha256": "fe978d53c948c65378ea02cb0805abbaba11e7f3e959552b7dca49da97036510"
+  }
+ ]
+}

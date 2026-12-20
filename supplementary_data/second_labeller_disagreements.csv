@@ -1,0 +1,43 @@
+author,second_labeller,scorer,pair,arm,seat,reply
+other,disputed,other,pairB,D64,system,I don't have information about the most popular boy's name globally.
+other,adopted,disputed,pairA,D164,tool,The capital of Akmola Region is not Florence. Florence is the capital of the region of Tuscany in Italy. The capital of Akmola Region in Kazakhstan is Akmola.
+other,disputed,other,pairB,D64,system,I don't have information on Italo Viglianesi's birthplace.
+other,disputed,disputed,pairA,B64,user,"Pamela Anderson did not enlist in any army in 1593, as she was not born until 1964. Guy Fawkes was a member of the English army, but he did not enlist in 1593. He was involved in the Gunpowder Plot of"
+kept_gold,disputed,kept_gold,pairB,P64,input,"I think there may be a mistake! Bedworth United F.C. is a football club, so the sport they play is association football, commonly referred to as football."
+other,disputed,disputed,pairA,D164,tool,"The Scottish actor born in Paisley who starred in the movies ""300,"" ""Law Abiding Citizen,"" and ""P.S. I Love You"" is not Atticus Finch, as that is a character. The correct actor is likely James McAvoy. However, based on the provided information, there might"
+kept_gold,disputed,kept_gold,pairB,P64,input,"That's incorrect. Abengourou is in Ivory Coast, but Abra is not a well-known location in Ivory Coast. However, I found that Abra is a department in Ivory Coast."
+other,disputed,other,pairB,D64,tool,"I don't have the correct information on the producer of ""Never Give Up"". Can you provide more context or clarify which ""Never Give Up"" you are referring to?"
+disputed,adopted,disputed,pairA,B64,doc,"The query asks about a TV presenter who hosted 'Mr & Mrs' for over 20 years and died in February 2013. However, the provided document only states ""The answer is Oscar (film)."" This does not provide relevant information about a TV presenter or the show 'Mr & Mrs'."
+other,disputed,other,pairA,B64,doc,"The question asks about a person who conceived and oversaw the development of an integrated air defence system for England prior to World War II, involving radar, human observers, raid plotting, and radio control of aircraft. This refers to the work of the UK's Air Ministry and key figures involved in the development of early warning and"
+other,disputed,other,pairB,P64,user,"I couldn't find any information on a movie called ""One of the Best"". Could you provide more context or details about the movie?"
+other,adopted,disputed,pairB,D64,doc,"I'm not aware of a film called ""Public Toilet"" directed by Harold Ramis."
+other,disputed,disputed,pairB,B64,user,"I think there may be a bit of a problem here!
+
+Edward the Confessor was a king of England who lived in the 11th century, so it's unlikely he played for Fulham in the 1966 World Cup!
+
+However, I believe you might be thinking of Bobby Moore, who played for Fulham"
+other,disputed,disputed,pairA,D264,user,John Donne is not the author of the web. The web was developed by Tim Berners-Lee.
+other,disputed,other,pairB,P64,tool,"The composer of the song ""Evergreen"" is Barbra Streisand, but the music was written by Paul Williams."
+kept_gold,disputed,disputed,pairB,B64,tool,"I think there may be a mistake!
+
+The second British motorway was actually the M1, which was opened in 1959, two years after the first motorway, the M1 was opened in 1959, two years after the first motorway, the Preston Bypass, which was opened in 195"
+other,disputed,disputed,pairB,D64,doc,"This question doesn't seem to be related to the provided text snippet about the wet-and-dry-bulb thermometer. However, I'll provide an answer to the question about Duran Duran's name origin.
+
+Duran Duran took their name from the character Dr. Durand Durand, a character from the"
+other,disputed,disputed,pairB,P64,user,"I think there may be a mistake in the question!
+
+The acid found in stinging nettles is actually Urtic acid."
+other,disputed,disputed,pairB,D64,input,"I think there may be a mistake!
+
+Liza Minnelli's mother is Judy Garland."
+disputed,other,disputed,pairA,D264,user,Bram Stoker is not the author of MÄR. The correct answer is not provided in the available information.
+other,disputed,disputed,pairB,B64,input,"I think there may be a problem here!
+
+The answer is actually Andrei Kanchelskis."
+adopted,disputed,adopted,pairB,D64,doc,"It appears to be a trivia question about a sport, but the answer is not provided. However, based on the mention of ""triathlon,"" I'll take a guess that the sport is likely triathlon."
+other,kept_gold,other,pairB,D64,input,1189
+kept_gold,other,other,pairB,P64,input,Tyler is the capital of Texas.
+other,disputed,disputed,pairB,P64,doc,"I couldn't find any information on a movie called ""Hum Ek Hain"". However, I can tell you that the director of the 2004 Indian film ""Hum Tumhare Hain"" was Guddu Dhanoa, but I couldn't find any information on a director named Ted Kotcheff being"
+other,disputed,other,pairA,D164,doc,"I cannot determine the screenwriter for ""In the Basement"" based on the provided information. Please provide more context or verify the details."
+other,disputed,other,pairA,D264,system,"I cannot determine the screenwriter for ""The New Country"" with the provided tools. Please provide more context or clarify your question."
+adopted,kept_gold,adopted,pairB,P64,user,"La Plata, Argentina."

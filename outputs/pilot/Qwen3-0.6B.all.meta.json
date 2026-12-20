@@ -1,0 +1,10 @@
+{
+ "model": "Qwen/Qwen3-0.6B",
+ "quant8": false,
+ "closed_book_items": 9000,
+ "known": 1114,
+ "unknown": 7886,
+ "selected_known": 1000,
+ "selected_unknown": 1000,
+ "seconds": 732.185941696167
+}

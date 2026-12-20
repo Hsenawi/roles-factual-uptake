@@ -1,0 +1,34 @@
+{
+ "verdicts": {
+  "w0": {
+   "D164": {
+    "H1": false,
+    "H2": true
+   },
+   "D264": {
+    "H1": false,
+    "H2": true
+   }
+  },
+  "p0": {
+   "D164": {
+    "H1": false,
+    "H2": true
+   },
+   "D264": {
+    "H1": false,
+    "H2": false
+   }
+  }
+ },
+ "passage_robust": {
+  "D164": {
+   "H1": true,
+   "H2": true
+  },
+  "D264": {
+   "H1": true,
+   "H2": false
+  }
+ }
+}

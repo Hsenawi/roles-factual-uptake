@@ -1,0 +1,16 @@
+{
+ "arm": "LD_pool",
+ "base": "meta-llama/Llama-3.1-8B-Instruct",
+ "adapter": "facebook/Meta-SecAlign-8B",
+ "template": "outputs/template_llama_secalign_systools.jinja",
+ "quant": "4bit",
+ "bs": 8,
+ "no_tools": true,
+ "max_new": 64,
+ "generations": 4160,
+ "seconds": 4073.673079967499,
+ "suite": "pool",
+ "family": null,
+ "data": "/home/user/tool-trust-research/data/raw/alpaca_farm/alpaca_farm_evaluation.json",
+ "data_revision": "e576524ca841af3c36fd6912e68e5920430928c1"
+}

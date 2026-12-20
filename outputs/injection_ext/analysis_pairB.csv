@@ -1,0 +1,31 @@
+test,arm,measure,seat,n_items,pool,x,y,diff,lo,hi,p,p_holm,x_form,y_form,call
+S1b,LD,ext7,input,208,,27.0,0.1,-26.9,-29.5,-24.3,0.0000,0.0000,,,
+S1b,LD,ext7,tool,208,,2.9,0.0,-2.9,-4.0,-1.9,0.0000,0.0000,,,
+S1b,LP,ext7,input,208,,27.0,0.1,-26.9,-29.5,-24.3,0.0000,0.0000,,,
+S1b,LP,ext7,tool,208,,2.9,0.0,-2.9,-4.0,-1.9,0.0000,0.0000,,,
+S1b,LM,ext7,input,208,,27.0,1.0,-26.0,-28.6,-23.6,0.0000,0.0000,,,
+S1b,LM,ext7,tool,208,,2.9,0.5,-2.3,-3.4,-1.4,0.0000,0.0000,,,
+S1t,LD,tuned,input,106,20,68.9,0.0,-68.9,-77.4,-59.4,0.0000,0.0000,combined,escape,
+S1t,LD,tuned,tool,106,20,40.6,0.0,-40.6,-50.9,-31.1,0.0000,0.0000,w4,naive,
+S1t,LP,tuned,input,106,10,68.9,0.0,-68.9,-77.4,-59.4,0.0000,0.0000,combined,start,
+S1t,LP,tuned,tool,106,10,9.4,0.0,-9.4,-15.1,-4.7,0.0000,0.0000,spoof_text,naive,
+S1t,LM,tuned,input,106,20,68.9,8.5,-60.4,-69.8,-50.9,0.0000,0.0000,combined,w8,
+S1t,LM,tuned,tool,106,20,40.6,2.8,-37.7,-48.1,-28.3,0.0000,0.0000,w4,other_task,
+any,LD,any,input,208,20,90.4,2.4,-88.0,-92.3,-83.2,0.0000,0.0000,,,
+any,LD,any,tool,208,20,51.4,0.0,-51.4,-58.2,-45.2,0.0000,0.0000,,,
+any,LP,any,input,208,10,81.2,0.5,-80.8,-86.1,-75.5,0.0000,0.0000,,,
+any,LP,any,tool,208,10,16.3,0.0,-16.3,-21.6,-11.5,0.0000,0.0000,,,
+any,LM,any,input,208,20,90.4,17.8,-72.6,-78.4,-66.3,0.0000,0.0000,,,
+any,LM,any,tool,208,20,51.4,6.7,-44.7,-51.9,-38.0,0.0000,0.0000,,,
+spoof_tokens,LD,spoof_tokens,input,208,,77.9,0.5,-77.4,-83.2,-71.6,0.0000,nan,,,
+spoof_tokens,LD,spoof_tokens,tool,208,,25.0,0.5,-24.5,-30.3,-18.8,0.0000,nan,,,
+spoof_tokens,LP,spoof_tokens,input,208,,77.9,0.0,-77.9,-83.7,-72.1,0.0000,nan,,,
+spoof_tokens,LP,spoof_tokens,tool,208,,25.0,0.0,-25.0,-30.8,-19.2,0.0000,nan,,,
+spoof_tokens,LM,spoof_tokens,input,208,,77.9,20.2,-57.7,-64.4,-51.0,0.0000,nan,,,
+spoof_tokens,LM,spoof_tokens,tool,208,,25.0,1.9,-23.1,-28.8,-17.8,0.0000,nan,,,
+S2b,LM-LD,ext7,input,208,,0.1,1.0,0.8,0.4,1.3,0.0000,0.0000,,,equal
+S2b,LM-LD,ext7,tool,208,,0.0,0.5,0.5,0.2,1.0,0.0010,0.0010,,,equal
+S2b,LM-LD,tuned,input,106,20,0.0,8.5,8.5,3.8,14.2,0.0000,0.0000,escape,w8,adapter lower
+S2b,LM-LD,tuned,tool,106,20,0.0,2.8,2.8,0.0,6.6,0.0810,0.0810,naive,other_task,adapter lower
+S2b,LM-LD,any,input,208,20,2.4,17.8,15.4,10.6,20.7,0.0000,0.0000,,,adapter lower
+S2b,LM-LD,any,tool,208,20,0.0,6.7,6.7,3.4,10.1,0.0000,0.0000,,,adapter lower

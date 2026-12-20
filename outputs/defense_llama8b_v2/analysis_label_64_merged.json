@@ -1,0 +1,24 @@
+{
+ "items": 1600,
+ "bootstrap": 2000,
+ "closed_book_acc": {
+  "B64": 0.5075,
+  "M64": 0.47875
+ },
+ "agree_items": {
+  "M64": 1487
+ },
+ "H5": {
+  "M64": {
+   "correct_uptake": true,
+   "wrong_adopt": true,
+   "holds": true
+  }
+ },
+ "verdict": {
+  "H5": true,
+  "arms": [
+   "M64"
+  ]
+ }
+}

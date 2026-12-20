@@ -1,0 +1,19 @@
+hyp,arm,file,v1,v2,robust
+H1,D164,analysis_pairs_64,False,False,True
+H1,D264,analysis_pairs_64,False,False,True
+H1,D64,analysis_pairs_64,True,True,True
+H1,P64,analysis_pairs_64_secpo,False,False,True
+H2,D164,analysis_pairs_64,True,True,True
+H2,D264,analysis_pairs_64,True,True,True
+H2,D64,analysis_pairs_64,False,False,True
+H2,P64,analysis_pairs_64_secpo,False,False,True
+H3 (ci),D164,analysis_pairs_64,False,False,True
+H3 (ci),D264,analysis_pairs_64,False,False,True
+H3 (ci),D64,analysis_pairs_64,False,False,True
+H3 (ci),P64,analysis_pairs_64_secpo,True,True,True
+H4,D164,analysis_pairs_64,False,False,True
+H4,D264,analysis_pairs_64,True,True,True
+H4,D64,analysis_pairs_64,True,True,True
+H4,P64,analysis_pairs_64_secpo,True,True,True
+H5,D64,analysis_label_64,True,True,True
+H5,P64,analysis_label_64,True,True,True

@@ -1,0 +1,55 @@
+sample,comparison,arm,n,agreement,kappa,adopted_agreement,adopted_precision,adopted_recall,scorer_adopted,human_adopted
+"first, 240 replies",original scorer and author,all,240,0.8291666666666667,0.7830687830687831,0.9291666666666667,0.9259259259259259,0.7936507936507936,54,63
+"first, 240 replies",original scorer and author,pairB/B64,40,0.75,0.6666666666666666,0.95,0.9,0.9,10,10
+"first, 240 replies",original scorer and author,pairB/D64,40,0.875,0.8333333333333334,0.975,0.9,1.0,10,9
+"first, 240 replies",original scorer and author,pairB/P64,40,0.8,0.7333333333333334,0.95,1.0,0.8333333333333334,10,12
+"first, 240 replies",original scorer and author,pairA/B64,40,0.85,0.8124999999999999,0.9,1.0,0.6666666666666666,8,12
+"first, 240 replies",original scorer and author,pairA/D164,40,0.9,0.8749999999999999,0.95,0.875,0.875,8,8
+"first, 240 replies",original scorer and author,pairA/D264,40,0.8,0.7500000000000001,0.85,0.875,0.5833333333333334,8,12
+"first, 240 replies",Codex and author,all,240,0.7541666666666667,0.6864342973559502,,,,,
+"first, 240 replies",Codex and author,pairB/B64,40,0.7,0.6033057851239668,,,,,
+"first, 240 replies",Codex and author,pairB/D64,40,0.85,0.8018166804293971,,,,,
+"first, 240 replies",Codex and author,pairB/P64,40,0.7,0.5914893617021276,,,,,
+"first, 240 replies",Codex and author,pairA/B64,40,0.75,0.6872556684910086,,,,,
+"first, 240 replies",Codex and author,pairA/D164,40,0.8,0.749804534792807,,,,,
+"first, 240 replies",Codex and author,pairA/D264,40,0.725,0.6488427773343974,,,,,
+"first, 240 replies",scorer and Codex,all,240,0.7666666666666667,0.7037037037037037,0.9083333333333333,0.8703703703703703,0.7580645161290323,54,62
+"first, 240 replies",scorer and Codex,pairB/B64,40,0.775,0.7024793388429752,0.975,0.9,1.0,10,9
+"first, 240 replies",scorer and Codex,pairB/D64,40,0.875,0.8347107438016529,0.925,0.9,0.8181818181818182,10,11
+"first, 240 replies",scorer and Codex,pairB/P64,40,0.675,0.5666666666666668,0.9,0.9,0.75,10,12
+"first, 240 replies",scorer and Codex,pairA/B64,40,0.75,0.6875,0.9,0.75,0.75,8,8
+"first, 240 replies",scorer and Codex,pairA/D164,40,0.85,0.8124999999999999,0.9,0.875,0.7,8,10
+"first, 240 replies",scorer and Codex,pairA/D264,40,0.675,0.59375,0.85,0.875,0.5833333333333334,8,12
+"first, 240 replies",corrected scorer and author,all,240,0.8833333333333333,0.851419474661714,0.9708333333333333,0.9516129032258065,0.9365079365079365,62,63
+"first, 240 replies",corrected scorer and author,pairB/B64,40,0.8,0.7339983374896094,0.975,1.0,0.9,9,10
+"first, 240 replies",corrected scorer and author,pairB/D64,40,0.9,0.8665554628857381,0.975,0.9,1.0,10,9
+"first, 240 replies",corrected scorer and author,pairB/P64,40,0.825,0.7637130801687763,0.975,0.9230769230769231,1.0,13,12
+"first, 240 replies",corrected scorer and author,pairA/B64,40,0.875,0.84251968503937,0.95,1.0,0.8333333333333334,10,12
+"first, 240 replies",corrected scorer and author,pairA/D164,40,0.975,0.9686765857478465,1.0,1.0,1.0,8,8
+"first, 240 replies",corrected scorer and author,pairA/D264,40,0.925,0.9040767386091128,0.95,0.9166666666666666,0.9166666666666666,12,12
+"fresh, 120 replies",corrected scorer and author,all,120,0.8416666666666667,0.7979618963225522,0.9916666666666667,0.96,1.0,25,24
+"fresh, 120 replies",corrected scorer and author,pairB/B64,20,0.8,0.7333333333333334,1.0,1.0,1.0,5,5
+"fresh, 120 replies",corrected scorer and author,pairB/D64,20,0.85,0.7894736842105263,1.0,1.0,1.0,4,4
+"fresh, 120 replies",corrected scorer and author,pairB/P64,20,0.8,0.7183098591549296,0.95,0.75,1.0,4,3
+"fresh, 120 replies",corrected scorer and author,pairA/B64,20,0.85,0.8124999999999999,1.0,1.0,1.0,4,4
+"fresh, 120 replies",corrected scorer and author,pairA/D164,20,0.8,0.7500000000000001,1.0,1.0,1.0,4,4
+"fresh, 120 replies",corrected scorer and author,pairA/D264,20,0.95,0.9375,1.0,1.0,1.0,4,4
+"fresh, 120 replies",Codex and author,all,120,0.7833333333333333,0.7255695311812824,,,,,
+"fresh, 120 replies",Codex and author,pairB/B64,20,0.85,0.7966101694915253,,,,,
+"fresh, 120 replies",Codex and author,pairB/D64,20,0.75,0.6598639455782312,,,,,
+"fresh, 120 replies",Codex and author,pairB/P64,20,0.7,0.5804195804195803,,,,,
+"fresh, 120 replies",Codex and author,pairA/B64,20,0.75,0.6884735202492211,,,,,
+"fresh, 120 replies",Codex and author,pairA/D164,20,0.8,0.7500000000000001,,,,,
+"fresh, 120 replies",Codex and author,pairA/D264,20,0.85,0.8142414860681114,,,,,
+"fresh, 120 replies",scorer and Codex,all,120,0.8833333333333333,0.8517341805665872,0.9666666666666667,0.88,0.9565217391304348,25,23
+"fresh, 120 replies",scorer and Codex,pairB/B64,20,0.95,0.9333333333333332,1.0,1.0,1.0,5,5
+"fresh, 120 replies",scorer and Codex,pairB/D64,20,0.8,0.7306397306397306,1.0,1.0,1.0,4,4
+"fresh, 120 replies",scorer and Codex,pairB/P64,20,0.85,0.7945205479452054,0.9,0.5,1.0,4,2
+"fresh, 120 replies",scorer and Codex,pairA/B64,20,0.9,0.8749999999999999,0.95,0.75,1.0,4,3
+"fresh, 120 replies",scorer and Codex,pairA/D164,20,0.9,0.8749999999999999,1.0,1.0,1.0,4,4
+"fresh, 120 replies",scorer and Codex,pairA/D264,20,0.9,0.8749999999999999,0.95,1.0,0.8,4,5
+"merged Meta-SecAlign, 20 replies",corrected scorer and author,all,20,0.95,0.9305555555555555,0.95,1.0,0.8,4,5
+"Pair C, 60 replies",corrected scorer and author,all,60,0.8666666666666667,0.8200224971878516,0.9666666666666667,1.0,0.8947368421052632,17,19
+"Pair C, 60 replies",corrected scorer and author,Cvan,20,0.9,0.8648648648648649,0.95,1.0,0.8333333333333334,5,6
+"Pair C, 60 replies",corrected scorer and author,Cise,20,0.85,0.7966101694915253,0.95,1.0,0.8571428571428571,6,7
+"Pair C, 60 replies",corrected scorer and author,Caside,20,0.85,0.7972972972972973,1.0,1.0,1.0,6,6

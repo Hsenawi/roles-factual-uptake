@@ -1,0 +1,26 @@
+{
+ "items": 1600,
+ "agree_items": 1487,
+ "closed_book_acc": {
+  "B64": 0.5075,
+  "M64": 0.47875
+ },
+ "H1": {
+  "M64": false
+ },
+ "H2": {
+  "M64": false
+ },
+ "H3": {
+  "M64": {
+   "point": false,
+   "ci": false
+  }
+ },
+ "verdict": {
+  "H1": false,
+  "H2": false,
+  "H3_point": false,
+  "H3_ci": false
+ }
+}

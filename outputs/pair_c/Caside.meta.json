@@ -1,0 +1,14 @@
+{
+ "arm": "Caside",
+ "model": "ISTA-MLCV/Qwen2.5-7B_aside",
+ "revision": "eaaaa196b9159b9e5ca686994e1a97110d988913",
+ "kind": "forward_rot",
+ "aside_commit": "dfa94270d48b006decdcd4d455df3e10d6004880",
+ "tokenizer": "Qwen/Qwen2.5-7B-Instruct",
+ "quant": "4bit nf4 double-quant, bf16 compute",
+ "attn": "sdpa",
+ "max_new": 64,
+ "items": 1600,
+ "generations": 6400,
+ "seconds": 1956.1334981918335
+}

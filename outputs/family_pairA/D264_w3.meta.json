@@ -1,0 +1,19 @@
+{
+ "wording": "w3",
+ "selection": "outputs/wording/selection_pairA.json",
+ "max_new": 64,
+ "seats": [
+  "system"
+ ],
+ "closed_book": false,
+ "no_tools": false,
+ "tools_in_system": false,
+ "arm": "D264_w3",
+ "base": "Qwen/Qwen3-4B-Instruct-2507",
+ "adapter": "/home/user/.cache/huggingface/hub/models--ttttonyhe--Qwen3-4B-Instruct-MetaSecAlign/snapshots/183db816deaec78cfe883c5d659a009e97c616ca/adapter",
+ "template": "/home/user/.cache/huggingface/hub/models--STEVENZHANG904--Qwen3-4B-Instruct-2507-Meta-SecAlign/snapshots/8334b2e6444880cd87750703f860d70c04325fbe/chat_template.jinja",
+ "quant": "8bit",
+ "items": 600,
+ "generations": 900,
+ "seconds": 346.34847354888916
+}

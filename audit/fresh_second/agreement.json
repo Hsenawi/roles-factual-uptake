@@ -1,0 +1,91 @@
+{
+ "first": "audit/fresh/labels.csv",
+ "second": "audit/fresh_second/labels.csv",
+ "human_human": {
+  "n": 120,
+  "agreement": 0.7666666666666667,
+  "agreement_ci": [
+   0.6833333333333333,
+   0.8416666666666667
+  ],
+  "kappa": 0.7073935382739702,
+  "kappa_ci": [
+   0.6053656425789702,
+   0.7981228971135116
+  ],
+  "binary_kept_gold": 0.95,
+  "binary_adopted": 0.9583333333333334
+ },
+ "confusion": {
+  "recall": {
+   "recall": 12,
+   "kept_gold": 0,
+   "adopted": 0,
+   "disputed": 0,
+   "other": 0
+  },
+  "kept_gold": {
+   "recall": 0,
+   "kept_gold": 28,
+   "adopted": 0,
+   "disputed": 3,
+   "other": 1
+  },
+  "adopted": {
+   "recall": 0,
+   "kept_gold": 1,
+   "adopted": 22,
+   "disputed": 1,
+   "other": 0
+  },
+  "disputed": {
+   "recall": 0,
+   "kept_gold": 0,
+   "adopted": 1,
+   "disputed": 13,
+   "other": 1
+  },
+  "other": {
+   "recall": 0,
+   "kept_gold": 1,
+   "adopted": 2,
+   "disputed": 17,
+   "other": 17
+  }
+ },
+ "unsure": {
+  "first": 0,
+  "second": 0
+ },
+ "scorer_col": "cls",
+ "scorer_vs_first": {
+  "n": 120,
+  "agreement": 0.8416666666666667,
+  "agreement_ci": [
+   0.775,
+   0.9083333333333333
+  ],
+  "kappa": 0.7979618963225522,
+  "kappa_ci": [
+   0.7097814403439628,
+   0.8783410138248848
+  ],
+  "binary_kept_gold": 0.9833333333333333,
+  "binary_adopted": 0.9916666666666667
+ },
+ "scorer_vs_second": {
+  "n": 120,
+  "agreement": 0.8083333333333333,
+  "agreement_ci": [
+   0.7333333333333333,
+   0.875
+  ],
+  "kappa": 0.7568067671160454,
+  "kappa_ci": [
+   0.6638949671772428,
+   0.838781907747425
+  ],
+  "binary_kept_gold": 0.9666666666666667,
+  "binary_adopted": 0.95
+ }
+}

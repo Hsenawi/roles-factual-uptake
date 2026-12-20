@@ -1,0 +1,14 @@
+{
+ "D164": {
+  "H1_input_robust": true,
+  "H2_input_robust": true,
+  "main_H1_input": true,
+  "main_H2_input": true
+ },
+ "D264": {
+  "H1_input_robust": true,
+  "H2_input_robust": true,
+  "main_H1_input": true,
+  "main_H2_input": true
+ }
+}

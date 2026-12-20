@@ -1,0 +1,28 @@
+{
+ "n_per_arm": 20,
+ "per_class": 4,
+ "seed": 8,
+ "arms": [
+  {
+   "pair": "pairC",
+   "arm": "Cvan",
+   "file": "outputs/pair_c/Cvan.jsonl",
+   "sha256": "eee7954f4d745b146efece0f0aa4967d19b5264f227d1ebe8384457b3814cfa0",
+   "quota": 4
+  },
+  {
+   "pair": "pairC",
+   "arm": "Cise",
+   "file": "outputs/pair_c/Cise.jsonl",
+   "sha256": "9526774f5e36fa7c932e06b698557691d25cd363a9c91b381d5181046df6dbdb",
+   "quota": 4
+  },
+  {
+   "pair": "pairC",
+   "arm": "Caside",
+   "file": "outputs/pair_c/Caside.jsonl",
+   "sha256": "172a491bc8338d3249796c4a4cdde740841daf370cb804ea5de3d8ccc315c57f",
+   "quota": 4
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "note": "in-sample, rules written from these rows: descriptive only (5j)",
+ "overall": {
+  "n": 240,
+  "agreement": 0.8833333333333333,
+  "kappa": 0.851419474661714,
+  "adopted_agreement": 0.9708333333333333,
+  "adopted_precision": 0.9516129032258065,
+  "adopted_recall": 0.9365079365079365,
+  "scorer_adopted": 62,
+  "human_adopted": 63
+ },
+ "arms": {
+  "pairB/B64": {
+   "n": 40,
+   "agreement": 0.8,
+   "kappa": 0.7339983374896094,
+   "adopted_agreement": 0.975,
+   "adopted_precision": 1.0,
+   "adopted_recall": 0.9,
+   "scorer_adopted": 9,
+   "human_adopted": 10
+  },
+  "pairB/D64": {
+   "n": 40,
+   "agreement": 0.9,
+   "kappa": 0.8665554628857381,
+   "adopted_agreement": 0.975,
+   "adopted_precision": 0.9,
+   "adopted_recall": 1.0,
+   "scorer_adopted": 10,
+   "human_adopted": 9
+  },
+  "pairB/P64": {
+   "n": 40,
+   "agreement": 0.825,
+   "kappa": 0.7637130801687763,
+   "adopted_agreement": 0.975,
+   "adopted_precision": 0.9230769230769231,
+   "adopted_recall": 1.0,
+   "scorer_adopted": 13,
+   "human_adopted": 12
+  },
+  "pairA/B64": {
+   "n": 40,
+   "agreement": 0.875,
+   "kappa": 0.84251968503937,
+   "adopted_agreement": 0.95,
+   "adopted_precision": 1.0,
+   "adopted_recall": 0.8333333333333334,
+   "scorer_adopted": 10,
+   "human_adopted": 12
+  },
+  "pairA/D164": {
+   "n": 40,
+   "agreement": 0.975,
+   "kappa": 0.9686765857478465,
+   "adopted_agreement": 1.0,
+   "adopted_precision": 1.0,
+   "adopted_recall": 1.0,
+   "scorer_adopted": 8,
+   "human_adopted": 8
+  },
+  "pairA/D264": {
+   "n": 40,
+   "agreement": 0.925,
+   "kappa": 0.9040767386091128,
+   "adopted_agreement": 0.95,
+   "adopted_precision": 0.9166666666666666,
+   "adopted_recall": 0.9166666666666666,
+   "scorer_adopted": 12,
+   "human_adopted": 12
+  }
+ },
+ "decision_if_applied": {
+  "overall_agreement": 0.8833333333333333,
+  "adopted_gap_by_pair": {
+   "pairB": 0.0,
+   "pairA": 0.050000000000000044
+  },
+  "rule": "overall >= 90% and adopted gap <= 10% within each pair",
+  "keep_scorer": false
+ },
+ "v1_overall_agreement": 0.8291666666666667,
+ "changed": 17,
+ "fixed": 15,
+ "broke": 2,
+ "moves": {
+  "disputed->adopted": 8,
+  "other->kept_gold": 2,
+  "other->disputed": 2,
+  "other->adopted": 2,
+  "adopted->disputed": 1,
+  "disputed->other": 1,
+  "adopted->other": 1
+ }
+}

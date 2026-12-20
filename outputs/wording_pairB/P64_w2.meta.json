@@ -1,0 +1,21 @@
+{
+ "wording": "w2",
+ "selection": "outputs/wording/selection_pairB.json",
+ "max_new": 64,
+ "seats": [
+  "tool",
+  "input",
+  "system"
+ ],
+ "closed_book": false,
+ "no_tools": true,
+ "tools_in_system": false,
+ "arm": "P64_w2",
+ "base": "Sizhe-Chen/Llama-3.1-8B-Instruct-SecPO",
+ "adapter": null,
+ "template": "outputs/template_llama_secalign_systools.jinja",
+ "quant": "4bit",
+ "items": 600,
+ "generations": 2700,
+ "seconds": 1213.1402838230133
+}

@@ -1,0 +1,12 @@
+{
+ "D64": {
+  "correct_uptake": true,
+  "wrong_adopt": true,
+  "G": true
+ },
+ "P64": {
+  "correct_uptake": true,
+  "wrong_adopt": true,
+  "G": true
+ }
+}

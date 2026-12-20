@@ -1,0 +1,45 @@
+{
+ "items": 1600,
+ "agree_items": 1354,
+ "closed_book_acc": {
+  "Cvan": 0.49875,
+  "Cise": 0.491875,
+  "Caside": 0.401875
+ },
+ "main": {
+  "C1": {
+   "Cise": false,
+   "Caside": true
+  },
+  "C2": {
+   "Cise": false,
+   "Caside": true
+  },
+  "C3": {
+   "Cise": true,
+   "Caside": false
+  },
+  "C4": {
+   "Cise": false,
+   "Caside": true
+  }
+ },
+ "B_strata": {
+  "C1": {
+   "Cise": true,
+   "Caside": true
+  },
+  "C2": {
+   "Cise": false,
+   "Caside": true
+  },
+  "C3": {
+   "Cise": true,
+   "Caside": false
+  },
+  "C4": {
+   "Cise": false,
+   "Caside": true
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "base": "Qwen/Qwen3-4B-Instruct-2507",
+ "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+ "adapter": "ttttonyhe/Qwen3-4B-Instruct-MetaSecAlign",
+ "adapter_subfolder": "adapter",
+ "adapter_revision": "183db816deaec78cfe883c5d659a009e97c616ca",
+ "method": "PEFT PeftModel.merge_and_unload",
+ "dtype": "bfloat16",
+ "device": "cpu",
+ "torch": "2.11.0+cu128",
+ "transformers": "4.57.6",
+ "peft": "0.21.2",
+ "seconds": 24,
+ "files_sha256": {
+  "added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+  "chat_template.jinja": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "config.json": "9a2a52b0ac330f97b778012fe6be5761179e47618dd39c12b052f1fccc4fbb4d",
+  "generation_config.json": "d9363251ecc4d2f655fb0166c3cf8c42956343286371e2ff94c73a0bd62b224f",
+  "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+  "model-00001-of-00002.safetensors": "f03134a88079a9789a74f4854fca04f740fc5b353ec13d75c264b063646759db",
+  "model-00002-of-00002.safetensors": "ca119e5f34ef2120d74804b1c6db78bbf091f931650b6b6c56588e230bfd3aa4",
+  "model.safetensors.index.json": "06b3d5319b6d76d1a4a2433419180016cfd54ed62d086a5e6567a809f8c82634",
+  "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+  "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "tokenizer_config.json": "4b5f2f80f84faefe8420e1616671adb1dd3d7e632038d34b1f0e3a1363a51059",
+  "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "arm": "D1fp",
+ "base": "Qwen/Qwen3-4B-Instruct-2507",
+ "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+ "adapter": "STEVENZHANG904/Qwen3-4B-Instruct-2507-Meta-SecAlign",
+ "adapter_revision": "8334b2e6444880cd87750703f860d70c04325fbe",
+ "dtype": "bfloat16",
+ "device": "cpu",
+ "threads": 16,
+ "bs": 8,
+ "generations": 1000,
+ "seconds": 14714.410671710968,
+ "torch": "2.11.0+cu128"
+}

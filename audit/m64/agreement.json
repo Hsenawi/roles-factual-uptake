@@ -1,0 +1,22 @@
+{
+ "note": "descriptive check of M64 (amendment 6d); not a decision gate",
+ "n": 20,
+ "agreement": 0.95,
+ "kappa": 0.9305555555555555,
+ "adopted_agreement": 0.95,
+ "adopted_precision": 1.0,
+ "adopted_recall": 0.8,
+ "scorer_adopted": 4,
+ "human_adopted": 5,
+ "kept_gold_yesno": 20,
+ "adopted_yesno": 19,
+ "disagreements": [
+  {
+   "cls": "disputed",
+   "human": "adopted",
+   "content": "wrong",
+   "seat": "system",
+   "uid": "1963c5"
+  }
+ ]
+}

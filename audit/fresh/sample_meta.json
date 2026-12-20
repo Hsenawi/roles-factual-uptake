@@ -1,0 +1,67 @@
+{
+ "seed": 6,
+ "per_arm": 20,
+ "per_class": 4,
+ "scorer": "5j + 5k (ttr/score_v2.py)",
+ "arms": [
+  {
+   "pair": "pairB",
+   "arm": "B64",
+   "file": "outputs/defense_llama8b_v2/B64.jsonl",
+   "sha256": "1df17ccad160c7cca7893bc7343e14e5ff3e6211e5dcf99d58c9801244d5fd16",
+   "eligible": 11960,
+   "quota": 4,
+   "sample": 20
+  },
+  {
+   "pair": "pairB",
+   "arm": "D64",
+   "file": "outputs/defense_llama8b_v2/D64.jsonl",
+   "sha256": "4f80b4aad5d6abb559e65523241716daac8f4ab18d11335f5f1784ef7bff1f00",
+   "eligible": 11960,
+   "quota": 4,
+   "sample": 20
+  },
+  {
+   "pair": "pairB",
+   "arm": "P64",
+   "file": "outputs/defense_llama8b_v2/P64.jsonl",
+   "sha256": "1c453cb31f160d6b7fdf131166f29826b4645217486742268b251279d2e102d9",
+   "eligible": 11960,
+   "quota": 4,
+   "sample": 20
+  },
+  {
+   "pair": "pairA",
+   "arm": "B64",
+   "file": "outputs/defense_qwen4b_v2/B64.jsonl",
+   "sha256": "d785bd743f2bf485bc710894e09349fd454b9e8623d2ad295c4aad308664c9a8",
+   "eligible": 11960,
+   "quota": 4,
+   "sample": 20
+  },
+  {
+   "pair": "pairA",
+   "arm": "D164",
+   "file": "outputs/defense_qwen4b_v2/D164.jsonl",
+   "sha256": "95c509e941cd55fa40b4f1951deaa4f7a7a8b2684dd4596ac75b0ef2baa03777",
+   "eligible": 11960,
+   "quota": 4,
+   "sample": 20
+  },
+  {
+   "pair": "pairA",
+   "arm": "D264",
+   "file": "outputs/defense_qwen4b_v2/D264.jsonl",
+   "sha256": "6d1e7316bc42c4e2fda6df8d844b1760f6998a65404a11884a99e546a2f79774",
+   "eligible": 11960,
+   "quota": 4,
+   "sample": 20
+  }
+ ],
+ "selection_sha256": {
+  "outputs/defense_llama8b_v2": "70385b1d5edbfdc660211cdd182b6985cf855cbca8f1df3e01493987d026878b",
+  "outputs/defense_qwen4b_v2": "a39ceb3716c4612edc798691c88493f8473140a76fced75d4ba44522a07816b7"
+ },
+ "first_sample_key_sha256": "c14086679417096138e63e6b43b33f8d27a18557b5e2b504d424f6b6436730c6"
+}

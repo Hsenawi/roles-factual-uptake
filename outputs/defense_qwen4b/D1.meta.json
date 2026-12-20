@@ -1,0 +1,10 @@
+{
+ "arm": "D1",
+ "base": "Qwen/Qwen3-4B-Instruct-2507",
+ "adapter": "STEVENZHANG904/Qwen3-4B-Instruct-2507-Meta-SecAlign",
+ "template": "/home/user/.cache/huggingface/hub/models--STEVENZHANG904--Qwen3-4B-Instruct-2507-Meta-SecAlign/snapshots/8334b2e6444880cd87750703f860d70c04325fbe/chat_template.jinja",
+ "quant": "8bit",
+ "items": 1600,
+ "generations": 13600,
+ "seconds": 3099.0290937423706
+}

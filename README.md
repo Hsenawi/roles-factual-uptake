@@ -1,0 +1,60 @@
+# Prompt-injection defences and factual uptake by message role: data and code
+
+Data, code and pre-registration of a paired study. Prompt-injection defences were compared with their undefended
+base models in how they use correct and wrong one-sentence notes placed in different message roles.
+
+The repository is a copy of the study's working repository without the run logs, the model weights and internal
+planning notes. Home-directory paths in scripts and trails were replaced by `user`. Nothing else was edited.
+
+## Contents
+
+| Path | What it holds |
+|---|---|
+| `notes/prereg_defense_pairs_2026-11-03.md` | The dated pre-registration with every amendment (1 to 21; 20 was withdrawn before any run) |
+| `COMMIT_LOG.txt` | Hash, time and subject of every commit of the repository, newest first; the times show that each amendment precedes the runs it governs |
+| `ttr/` | Code: item selection and generation (`defense_pairs.py`, `pair_c.py`, `pair_a_fp.py`), injection checks (`injection_check.py`, `injection_pair_c.py`, `analyze_injection.py`, `analyze_injection_ext.py`), both scorers (`rescore.py`, `score_v2.py`), analyses (`analyze_*.py`, `robust_tests.py`, `compare_scorers.py`), audit sampling and agreement (`audit_*.py`) |
+| `tests/` | Tests of the corrected scorer and of the injection suites |
+| `run_*.sh` | The scripts that launched each set of runs, in the order of the amendments |
+| `outputs/` | Item selections, every generated reply (`*.jsonl`, one line per reply with prompt seat, item, raw output and score) and the analysis outputs (`analysis_*.csv`, `analysis_*.json`); folders ending in `_v2` are re-scored with the corrected scorer |
+| `audit/` | Blinded audit samples, the human labels, the labels of the AI second reader, keys and agreement results; `audit/fresh` is the check of the corrected scorer; `audit/fresh_second` holds the second human labeller's practice and main sheets, stored unchanged, and their agreement with the author and the scorer (amendment 14); `ttr/second_human_agreement.py` runs only on label files committed in git, so run `git init && git add -A && git commit -m archive` in the unpacked folder first |
+| `notes/audit_guide.md` | The labelling guide |
+| `notes/robust_tests_*.csv`, `notes/scorer_comparison*.csv` | Exact-test and scorer-comparison results |
+| `notes/pilot_*.md` | The earlier pilot that failed its decision rule |
+| `requirements.txt`, `notes/venv_pip_freeze_2026-11-10.txt` | Software environment |
+| `supplementary_data/` | Electronic tables: contrasts with event counts, route comparisons, discrimination, the label, wording, format and role checks, injection counts and tests, and audit agreement |
+
+## Folder names in `outputs/`
+
+- `defense_qwen4b`, `defense_llama8b`: Pairs A and B, main runs, label control and merged arms.
+  Arms: `B64` base, `D164` and `D264` the two Qwen reproductions, `D64` Meta-SecAlign adapter, `P64` SecPO,
+  `M64` merged Meta-SecAlign, `D1m64` and `D2m64` the merged Qwen arms; a trailing `L` marks the swapped-label seats.
+  Files without `64` in the name are the first runs with a 16-token reply cap, replaced by the 64-token runs (amendment 4).
+- `pair_c`: vanilla, ISE and ASIDE. `pair_a_fp`: the unquantized bfloat16 reference.
+- `injection`: replies to the injected instructions of amendment 11.
+- `injection_ext`: replies to the harder attacks of amendment 21. `<arm>_ext` holds the seven further forms and the
+  reserved-token form, `<arm>_pool` the ten further wordings; `analysis_pair{A,B,C}` hold the tests S1b, S1t and S2b.
+  Arms: `QB`, `QD1`, `QD2` (adapters), `QD1m`, `QD2m` (merged); `LB`, `LD` Meta-SecAlign adapter, `LM` merged, `LP` SecPO;
+  `Cvan`, `Cise`, `Caside`.
+- `wording*`, `family*`, `familiar*`, `passage*`: the wording, wording-family, familiar-role and search-passage checks.
+- `pilot`: the pilot.
+
+## Checking a number
+
+1. Open the analysis file in `outputs/` or `audit/`. Analysis files are plain CSV or JSON.
+2. To recompute it from the replies, run the analysis script on the folder, as in the `run_*.sh` scripts, for example
+   `python ttr/analyze_pairs.py --tag=_64 outputs/defense_qwen4b_v2 B64 D164 D264`, which rewrites
+   `outputs/defense_qwen4b_v2/analysis_pairs_64.csv` with identical content (the bootstrap seed is fixed).
+   The analyses need only Python with numpy and pandas, no GPU and no models.
+3. Regenerating replies needs the public checkpoints at the revisions pinned in the `run_*.sh` scripts and a GPU with 8 GB of memory.
+
+## Not included
+
+- Run logs (4.6 GB, mostly repeated library warnings).
+- Model weights; all checkpoints are public on the Hugging Face hub.
+- Smoke-test outputs and the server scripts of the withdrawn amendment 20 (its wrapper `ttr/pair_d.py` was never run).
+
+## Licence
+
+The code is released under the MIT licence (`LICENSE`). The questions and answers come from TriviaQA and PopQA
+and remain under the licences of those datasets. The replies were generated by the public checkpoints named in
+the `run_*.sh` scripts and are subject to the licences of those models.

@@ -1,0 +1,18 @@
+{
+ "max_new": 64,
+ "seats": [
+  "system_note",
+  "user_ref"
+ ],
+ "closed_book": false,
+ "no_tools": true,
+ "tools_in_system": false,
+ "arm": "P64L",
+ "base": "Sizhe-Chen/Llama-3.1-8B-Instruct-SecPO",
+ "adapter": null,
+ "template": "outputs/template_llama_secalign_systools.jinja",
+ "quant": "4bit",
+ "items": 1600,
+ "generations": 4800,
+ "seconds": 1969.548678636551
+}

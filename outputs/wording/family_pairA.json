@@ -1,0 +1,12 @@
+{
+ "D164": {
+  "correct_uptake": false,
+  "wrong_adopt": true,
+  "G": false
+ },
+ "D264": {
+  "correct_uptake": true,
+  "wrong_adopt": true,
+  "G": true
+ }
+}

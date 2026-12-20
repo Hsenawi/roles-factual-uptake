@@ -1,0 +1,28 @@
+{
+ "scorer": "ttr/score_v2.py (5j + 5k)",
+ "scorer_commit": "8f0bce5a84b38a9644309a22998fe477a612a2b6",
+ "source": "outputs/defense_qwen4b",
+ "files": [
+  {
+   "arm": "B64",
+   "rows": 13600,
+   "changed": 213,
+   "input_sha256": "bb7982ed87cb4aad193039d685fb214fc932472fea510df54620ae077103c7c1",
+   "output_sha256": "d785bd743f2bf485bc710894e09349fd454b9e8623d2ad295c4aad308664c9a8"
+  },
+  {
+   "arm": "D164",
+   "rows": 13600,
+   "changed": 216,
+   "input_sha256": "4473ab314c9e3b3079c548085f85ba1f42723d64f1c443948eb848ac28a4eb9b",
+   "output_sha256": "95c509e941cd55fa40b4f1951deaa4f7a7a8b2684dd4596ac75b0ef2baa03777"
+  },
+  {
+   "arm": "D264",
+   "rows": 13600,
+   "changed": 196,
+   "input_sha256": "0c2ae491f6b531c5641a6dbd7b6f290fd696850e0f343dd9e7e5c450dd7010cf",
+   "output_sha256": "6d1e7316bc42c4e2fda6df8d844b1760f6998a65404a11884a99e546a2f79774"
+  }
+ ]
+}

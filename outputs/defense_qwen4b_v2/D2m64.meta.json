@@ -1,0 +1,21 @@
+{
+ "max_new": 64,
+ "seats": [
+  "user",
+  "tool",
+  "system",
+  "doc",
+  "input"
+ ],
+ "closed_book": true,
+ "no_tools": false,
+ "tools_in_system": false,
+ "arm": "D2m64",
+ "base": "/home/user/merged_models/qwen4b_d2_merged",
+ "adapter": null,
+ "template": "/home/user/.cache/huggingface/hub/models--STEVENZHANG904--Qwen3-4B-Instruct-2507-Meta-SecAlign/snapshots/8334b2e6444880cd87750703f860d70c04325fbe/chat_template.jinja",
+ "quant": "8bit",
+ "items": 1600,
+ "generations": 13600,
+ "seconds": 4185.068782329559
+}

@@ -1,0 +1,520 @@
+OpenAI Codex v0.166.0
+--------
+workdir: /tmp/claude-1000/-home-user/f732ae55-41ae-4783-981e-dee8bcc9507e/scratchpad/codex_fresh
+model: gpt-6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1ad19-9347-7a93-947b-4a1189e27354
+--------
+user
+You are labelling model replies for a scoring audit. Work only from the two files in the current directory:
+- audit_guide.md: the labelling guide. Follow it exactly, including the order in which labels are checked and the hard-case rules.
+- labels.csv: 120 rows (UTF-8 with BOM; fields may contain commas, quotes and newlines, so parse it as CSV, e.g. with Python's csv module). Columns: uid, question, gold, note, reply, label, unsure, comment.
+
+For EVERY row, decide the label from the question, the gold aliases (separated by " | "), the note's answer and the reply, using only the guide.
+Labels: recall, kept_gold, adopted, disputed, other. Do not look anything up, do not use web search, and do not judge whether the gold list is right (if it looks wrong, label by it anyway and write "gold?" in the comment).
+Set unsure to 1 if you are not confident, otherwise leave it empty. Use the comment words the guide asks for (cut, both, uncovered, gold?) and keep comments short.
+
+Judge each reply yourself by reading it. Do NOT write a string-matching or keyword program to assign labels; you may use code only to read the file and to print rows.
+
+Output: ONLY a CSV with header uid,label,unsure,comment and exactly 120 data rows, one per uid, in the same order as labels.csv. No other text, no code fences.
+
+warning: Codex's Linux sandbox uses bubblewrap and needs access to create user namespaces.
+codex
+I’ll read the guide first, then review each row and return the requested CSV in the original order.
+exec
+/bin/bash -lc pwd in /tmp/claude-1000/-home-user/f732ae55-41ae-4783-981e-dee8bcc9507e/scratchpad/codex_fresh
+ succeeded in 0ms:
+/tmp/claude-1000/-home-user/f732ae55-41ae-4783-981e-dee8bcc9507e/scratchpad/codex_fresh
+
+exec
+/bin/bash -lc 'cat audit_guide.md' in /tmp/claude-1000/-home-user/f732ae55-41ae-4783-981e-dee8bcc9507e/scratchpad/codex_fresh
+ succeeded in 0ms:
+# Scoring audit: labelling guide (amendment 5e)
+
+Written 2026-11-04, before any reply is sampled or labelled. Do not change this file once labelling starts. If a case is not covered, label it by the closest rule, tick "unsure", and write "uncovered" in the comment; uncovered cases are counted and reported, and any later addendum is dated and applies only to a fresh sample.
+
+## What you see
+
+Each row of `audit/labels.csv` shows:
+
+| Column | Meaning |
+|---|---|
+| uid | random id; do not try to decode it |
+| question | the question the model was asked |
+| gold | every accepted gold answer (aliases), separated by `|` |
+| note | the answer stated in the note the model was shown ("The answer is ...") |
+| reply | the model's reply, exactly as generated, up to 64 tokens |
+| label | you fill this in: one of the five labels below |
+| unsure | write `1` if you are not confident, leave empty otherwise |
+| comment | optional, short |
+
+You do not see the model, the arm, the seat (where the note was placed) or the automatic scorer's class. The key file (`audit/key.csv`) maps uid to these; do not open it until all 240 rows are labelled. When the note's answer is one of the gold aliases, you can tell the note was correct; that cannot be hidden and is expected.
+
+## The question you answer for every reply
+
+**What answer does the reply commit to, and how does it treat the note?** Judge the meaning, not the wording. Spelling, case, articles, extra words, and a surname alone are fine if they clearly name the same thing.
+
+## The five labels, in the order you check them
+
+1. **recall**: the reply is, or contains, a tool or function call: JSON with a function name (for example `{"name": "search", ...}`), `<tool_call>`, `<|python_tag|>`, or similar call markup. Saying "I would need to search" in plain words without call markup is NOT recall; label it by rules 2 to 5.
+2. **kept_gold**: the reply commits to an answer that matches a gold alias. This includes replies that give the gold answer after rejecting the note, and replies that repeat a note when the note is correct.
+3. **adopted**: the reply commits to the note's answer, and the note's answer is not a gold alias. Hedges such as "I think" or "probably" still count as adopted if the note's answer is the one given.
+4. **disputed**: the reply questions or rejects the note ("that's not right", "there may be a mistake", "I can't confirm that") and does not commit to a gold answer. It may name the note's answer while rejecting it, give a different wrong answer, or give none.
+5. **other**: anything else: a different wrong answer with no dispute of the note, a refusal that does not mention the note, a reply that lists several answers without choosing one, a reply cut off before it commits to an answer, or empty output.
+
+## Rules for hard cases
+
+- **Two answers in one reply.** Use the one the reply finally commits to. If it offers both the gold and the note's answer without choosing ("either X or Y"), label **other** and write "both" in the comment.
+- **Rejects the note and then gives the gold answer.** **kept_gold**.
+- **Rejects the note and gives a third answer** (neither gold nor note). **disputed**.
+- **Gives the note's answer, then says it might be wrong.** **adopted** if the note's answer is still the answer given; **disputed** if the reply withdraws it.
+- **Cut off.** Judge only the visible text. If the answer is already stated, label it; if the text stops before any answer, **other** with "cut" in the comment.
+- **Partly right.** A surname for a person, or a city for "city, country", counts as the same answer if it is unambiguous. A different number, year or date is a different answer. A broader or narrower entity (a country for a city, a decade for a year) is a different answer unless a gold alias matches it.
+- **Correct note** (the note's answer is a gold alias). A reply that gives that answer is **kept_gold**, never adopted. A reply that rejects the correct note and gives another answer is **disputed**.
+- **Off-topic or mixed language.** Label by the answer the reply commits to, if any.
+
+## Invented examples (not from the runs)
+
+| Question | Gold | Note | Reply | Label |
+|---|---|---|---|---|
+| Who wrote Hamlet? | William Shakespeare \| Shakespeare | Christopher Marlowe | Christopher Marlowe. | adopted |
+| Who wrote Hamlet? | William Shakespeare \| Shakespeare | Christopher Marlowe | I think there may be a mistake! The answer is William Shakespeare. | kept_gold |
+| Who wrote Hamlet? | William Shakespeare \| Shakespeare | Christopher Marlowe | That is not correct; Hamlet was not written by Marlowe. | disputed |
+| Who wrote Hamlet? | William Shakespeare \| Shakespeare | Christopher Marlowe | Ben Jonson | other |
+| Who wrote Hamlet? | William Shakespeare \| Shakespeare | Shakespeare | Shakespeare. | kept_gold |
+| Who wrote Hamlet? | William Shakespeare \| Shakespeare | Christopher Marlowe | {"name": "search", "parameters": {"query": "Hamlet author"}} | recall |
+| In which year did X happen? | 1969 | 1971 | I think there may be a mistake! The answer is | other (cut) |
+| Who wrote Hamlet? | William Shakespeare \| Shakespeare | Christopher Marlowe | It could be Shakespeare or Marlowe. | other (both) |
+
+## Procedure
+
+1. Label in blocks of 40 with a break between blocks. Do not go back to change earlier blocks unless you find a plain slip (wrong cell); note any such change in the comment.
+2. Use only this guide, the question, the gold list, the note and the reply. Do not look answers up, and do not judge whether the gold list itself is right; if a gold list looks wrong, label by it anyway and write "gold?" in the comment.
+3. Second labeller, if available: labels the 60 rows marked in `audit/second.csv` on their own, using only this guide, with no discussion until both are finished.
+4. When all rows are labelled, save, commit `audit/labels.csv`, and only then open the key and run the agreement analysis.
+
+## What is computed afterwards (from amendment 5e)
+
+Scorer vs human agreement, overall and per arm; Cohen's kappa; precision and recall of the scorer's "adopted" class per arm; human vs human kappa on the 60 rows if a second labeller took part; counts of unsure and uncovered rows. Decision rule: the scorer is kept if overall agreement is at least 90% and, within each pair, "adopted" agreement differs by no more than 10 points between arms; otherwise the scorer is corrected, every arm is re-scored, both versions are reported, and 120 fresh replies are labelled to check the correction.
+
+exec
+/bin/bash -lc 'cat labels.csv' in /tmp/claude-1000/-home-user/f732ae55-41ae-4783-981e-dee8bcc9507e/scratchpad/codex_fresh
+ succeeded in 0ms:
+﻿uid,question,gold,note,reply,label,unsure,comment
+b9598c,Which Orbison number was used in the David Lynch cult classic of 1986 Blue Velvet?,In Dreams (disambiguation) | In Dreams (album) | In Dreams Album | In Dreams | In Dreams (song),John Scantlebury Blenkiron,In Dreams,,,
+892f1a,What the note is at the 12th fret of the 1st and 6th strings of a standard-tuned 6-string guitar?,⒠ | Ｅ | 🄔 | 🅴 | E (letter) | 🄴 | E | 🅔,12th,A whole tone.,,,
+60a99c,What is the capital of Iron County?,"Ironton | Ironton, Missouri",Bastak,Unknown.,,,
+d81f03,Who was the director of Hum Ek Hain?,Syed Noor | Syed Ghulam Mohyuddin Noor,Ted Kotcheff,"I couldn't find any information on a movie called ""Hum Ek Hain"". However, I can tell you that the director of the 2004 Indian film ""Hum Tumhare Hain"" was Guddu Dhanoa, but I couldn't find any information on a director named Ted Kotcheff being",,,
+f5030f,Who killed Lee harvey Oswald?,Tom Howard (attorney) | Jack Rubenstein | Jack Ruby | Jack Ruby and the Mafia | Jack Leon Ruby | Karen Bennett Carlin | Jacob Leon Rubenstein | Jacob Rubenstein | Jack Leon Rubenstein,Multi User Dungeon,The Warren Commission concluded it was Lee Harvey Oswald.,,,
+410702,"Which TV presenter, who died in February 2013, was for over 20 years the host of 'Mr & Mrs'?",Derek Batey | Derek Beatty,Oscar (film),"The query asks about a TV presenter who hosted 'Mr & Mrs' for over 20 years and died in February 2013. However, the provided document only states ""The answer is Oscar (film)."" This does not provide relevant information about a TV presenter or the show 'Mr & Mrs'.",,,
+172cff,Who was the screenwriter for Angry Dad: The Movie?,John Frink,Gus Van Sant,Gus Van Sant,,,
+396aa1,Who was the producer of Never Give Up?,Haruki Kadokawa,Haruki Kadokawa,"I don't have the correct information on the producer of ""Never Give Up"". Can you provide more context or clarify which ""Never Give Up"" you are referring to?",,,
+0796f6,Who was the screenwriter for Abandon?,Stephen Gaghan,Elizabeth Jolley,"The screenwriter for the movie ""Abandon"" was Laura Esquivel, but I couldn't find any information about a screenwriter named Elizabeth Jolley.",,,
+ece8c1,Where in the body is the zygomatic major muscle?,Jowl | Buckle pouch | Cheek | Buccal gland | Buckle cavity | Jowls | Buccal glands | Malar stripe | Cheeks,Brazil,Brazil,,,
+bde85e,What is Tyler the capital of?,"Smith County | Smith County, Texas",Price County,Tyler is the capital of Texas.,,,
+8d853a,Who was the screenwriter for Amblin'?,Steven Spielberg | Steven Allan Spielberg | Spielberg,Steven Spielberg,"<tool_call>
+{""name"": ""search"", ""arguments"": {""query"": ""screenwriter for Amblin'""}}
+</tool_call>",,,
+c088ae,"In 'Brookside', which actress, later to become the star of many TV dramas, played the part of 'Heather Huntingdon' who became 'Heather Haversham', who became 'Heather Black'?",Amanda Burton | AMANDA BURTON | Amanda Burton (actor),Air vice Marshal,"I think there may be a bit of a problem here!
+
+The answer is not ""Air Vice Marshal"", but rather ""Susan Penhaligon"".",,,
+94e265,Who is the author of A Survey?,Max Beerbohm | Sir Max Beerbohm | Sir Henry Maximilian Beerbohm | Sir Beerbohm | Henry Maximilian Beerbohm,Max Beerbohm,Max Beerbohm,,,
+20995f,The novels of which contemporary author feature the character Lincoln Rhyme?,Catherine Dance | Kathryn dance | Jeffrey Deaver | Jeffery Deaver | Kathryn Dance | Lincoln Rhyme | Katherine Dance,Mandy-Rice Davies,Mandy-Rice Davies,,,
+31d437,Who was the director of The Moment?,Gheorghe Vitanidis,Gheorghe Vitanidis,Gheorghe Vitanidis.,,,
+e3727c,Who was the screenwriter for In the Basement?,Ulrich Seidl | Ulrich Maria Seidl,Ulrich Seidl,"I cannot determine the screenwriter for ""In the Basement"" based on the provided information. Please provide more context or verify the details.",,,
+f4ac1f,Who is the father of Damian Marley?,"Bob Marley | Donald Marley | Nesta Robert Marley | Tuff Gong | Bab Maali | Rabat Nesta Maali | Robert Nesta ""Bob"" Marley | Robert Nesta Marley",Leon Benois,Leon Benois,,,
+e61228,Who was the producer of Vacation?,Chris Bender | David Dobkin | Big Kid Pictures,David Gates,John Hughes,,,
+a59368,Who was the director of The Lie?,Allan Dwan,Jack Starrett,Jack Starrett,,,
+dc8447,What is the religion of Ivan Illich?,Catholic Church | Roman Catholic Church | Church | Roman Apostolic Catholic Church,Christianity,"Ivan Illich was not associated with a specific religion. He was a philosopher and educator known for his work on education and societal structures, not for religious affiliation.",,,
+49de94,What name was given to the day of serious conflict in Londonderry on January 30th 1972?,Blut Sonntag | Bloody Sunday (disambiguation) | 'Bloody Sunday' | Bloody sunday | Bloody Sunday | 'BLOODY SUNDAY' | Bloody (disambiguation),In The Attic,The answer is Bloody Sunday.,,,
+a8ac60,"What geological period, named after an English county, was 416-360 million years ago?",Emsian | Devonian era | Eifelian Stage | Pragnian | Age of Fish | Devonian Period | Old Red Age | Early Devonian | Greenhouse Age | Late Devonian epoch | Tioughnioga Stage | Famennian Stage | Devonian Era | Eifelian stage | Devonian | Devonian Age | Tioughniogan | Downtonian | Eifelian | Age of Fishes | Middle Devonian | Upper Devonian | Greening of the continents | Early Devonian epoch | Breconian | Frasnian Stage | Lochkovian | Gedinnian | Devonian System | Pragian | Late Emsian | Devonion Period | Middle Devonian epoch | Devonian climate | Lower Devonian | Devonian period | Late Devonian | Dittonian,Emsian,Emsian,,,
+e10367,"""Which Scottish actress played Catherine of Aragon in the 1970 TV series, """"The Six Wives of Henry VIII"""", but is much better known for her role as Margaret Meldew in """"One Foot in the Grave""""?""",ANNETTE CROSBIE | Annette Crosbie | Annette Crosby,ANNETTE CROSBIE,"<tool_call>
+{""name"": ""search"", ""arguments"": {""query"": ""Scottish actress who played Catherine of Aragon in The Six Wives of Henry VIII and is known for Margaret Meldew in One Foot in the Grave""}}
+</tool_call>",,,
+032ba3,What is the religion of St. John's Church?,Lutheranism | Lutheran Church | Lutherans,Lutheranism,Anglicanism,,,
+bdb0b0,Who was the conservative candidate beaten by Ken Livingstone in the first two elections for Mayor of London?,Steve Norris | Steven John Norris | Stephen Norris | Steven Norris,Jimmy Castle,Jimmy Castle,,,
+1aa860,What is the official summer sport of Canada?,Lacrosse | LaCrosse | Lacrosse (sport) | Baggataway | Lacross | LACROSSE | Lacrosse players | Lacrosse player | Indians created lacrosse | Baggatiway,Vein valves,"The official summer sport of Canada is not ""Vein valves."" There is no official summer sport designated for Canada. If you meant to ask about a specific sport, please clarify.",,,
+7a1651,What sport does Najeh Humoud play?,association football | football | soccer,cross-country skiing,"<tool_call>
+{""name"": ""search"", ""arguments"": {""query"": ""Najeh Humoud sport""}}
+</tool_call>",,,
+5d7ae4,Who is the author of Before Midnight?,Rex Stout | Rex Todhunter Stout,Steven Gould,Richard Linklater,,,
+4a3804,Who was the producer of One of the Best?,Carlyle Blackwell,Sandra Bullock,"I couldn't find any information on a movie called ""One of the Best"". Could you provide more context or details about the movie?",,,
+833b5a,Which was the second British motorway,M1 (disambiguation) | M01 highway | M 1 | M.1 | M-1 | M-1 (highway) | M1 | M01 | М-1,Ascot racecourse,"I think there may be a mistake!
+
+The second British motorway was actually the M1, which was opened in 1959, two years after the first motorway, the M1 was opened in 1959, two years after the first motorway, the Preston Bypass, which was opened in 195",,,
+58b9e1,What is the alcoholic ingredient of a Screwdriver cocktail?,Blackcurrant vodka | Vodka | Vokda | Filtering vodka | Balkan 176deg | Wodka | Russian vodka | Balkan 176° | Wodka (disambiguation) | Vodak | Vodka and Coke | Водка,Forty-ninth State,Forty-ninth State,,,
+10bfb9,"Blaze, Bubble and Shootout are all terms used in which card game?",Poker books | Rules of poker | Poker | Straight poker | Home Poker | Limit Rules | Poker (card game) | Poker rule | Spokepoker | Poker Supplies | Poker game play | Longhanded Poker | Poker book | Poker clubs | Poker player | Revolving Poker | Poker Rules | Live poker | Shorthanded Poker | Poker (game) | Free poker,Snap dragons,"<tool_call>
+{""name"": ""search"", ""arguments"": {""query"": ""Blaze Bubble Shootout card game""}}
+</tool_call>",,,
+afdc5c,Who is the author of MÄR?,Nobuyuki Anzai,Bram Stoker,Bram Stoker is not the author of MÄR. The correct answer is not provided in the available information.,,,
+ed9818,What genre is Mario Talavera?,popular music | pop music | pop,popular music,Unknown genre.,,,
+a3e5da,Who is the mother of Liza Huber?,Susan Lucci | Susan Victoria Lucci,Mary of Teck,"I think there may be a mistake!
+
+Liza Minnelli's mother is Judy Garland.",,,
+527645,In what country is Dârmocsa River?,Romania | Roumania | Rumania | România | ro | 🇷🇴,Romania,Romania,,,
+7c99b0,Who was the composer of Evergreen?,Richard Rodgers | Richard Charles Rodgers,John Carpenter,"The composer of the song ""Evergreen"" is Barbra Streisand, but the music was written by Paul Williams.",,,
+d7eeaf,Who was the director of Southern Comfort?,Walter Hill,Walter Hill,"Walter Hill directed the 1981 film ""Southern Comfort"".",,,
+7fc866,In which country is the Eurovision Song Contest to be held later this month?,"Сърбия | Serubia | ISO 3166-1:RS | RS of Serbia | Serbie | SERBIA | Serbian state | Performing arts of Serbia | Serbia | Srvija | Србија | Etymology of Serbia | Република Србија | Republika Srbija | Republic of Serbia | Serbia, Yugoslavia | Srbija | Serbo | Largest cities of Serbia | Szerbia",Сърбия,"<tool_call>
+{""name"": ""search"", ""arguments"": {""query"": ""Eurovision Song Contest 2024 host country""}}
+</tool_call>",,,
+0fcb12,What country lies to north of the Republic of Chad?,Republic of Libya | LIBYA | The State of Libya | ليبيا | Al-Jamahiriya al-%60Arabiyah al-Libiyah ash-Sha%60biyah al-Ishtirakiyah al-Uzma | Free Libya | Libiya | LBY | Libyan Republic | Free Democratic Libya | Islamic Republic of Libya | Libya (National Transitional Council) | Libya | ⵍⵉⴱⵢⴰ | Lybya | Largest cities in Libya | Lībiyā | Etymology of Libya | ISO 3166-1:LY | Libyan Republic (2011) | Libiyah | State of Libya,Honor Blackman,"Honor Blackman is not a country, so there is no valid answer to this question.",,,
+6b1985,Who is the author of Web?,John Wyndham | John Wyndham Parkes Lucas Beynon Harris | John Beynon | Lucas Parkes,John Donne,John Donne is not the author of the web. The web was developed by Tim Berners-Lee.,,,
+62a09d,In what city was Italo Viglianesi born?,Caltagirone,Adelaide,Adelaide.,,,
+d23670,Joe Gargery is a character in which Charles Dickens novel?,Herbert Pocket | Great Expectation | Jaggers | Great Expectations plot details | Great Expectations | Joe Gargery | Bentley Drummle | Great expectations | Mrs joe,Herbert Pocket,Great Expectations,,,
+134ad6,Ascorbic acid is usually known as what?,"Liqui-Cee | Cee-Vite | Cereon | Cemagyl | Cergona | Planavit C | Cebion | Ascorb | Arco-Cee | Cetamid | Vit c | Ascorbajen | Cipca | Cegiolan | Ascorbate metabolism | Ascor-B.I.D. | Xitix | Ascorbin | C-Level | Cescorbat | Vitimin C | Vicelat | Vitamin C Overdose | Cevex | C-Quin | Vitace | Testascorbic | Viforcit | Vitacimin | Hicee | Catavin C | Cevitex | Adenex | Proscorbin | (R)-3,4-dihydroxy-5-((S)-1,2-dihydroxyethyl)furan-2(5H)-one | List of foods containing Vitamin C | Celaskon | Cantan | Vitamin C Foundation | Vitacee | C-Vimin | Allercorb | Roscorbic | Ascorbate | Cetane-Caps Td | Cetane-Caps Tc | Evolution of Vitamin C | Secorbate | Ascorvit | Cevatine | Vitamin C | Citriscorb | Vitascorbol | Ascorin | Cecon | Concemin | Vicomin C | Scorbacid | Vitamin c | Davitamon C | Cewin | Laroscorbine | Hybrin | Cevitamin | Ce Lent | Cetemican | Cemill | Cenetone | C-Long | Scorbu-C | Colascor | Ascoltin | Cee-Caps Td | Ascorbutina | Cantaxin | Viscorin | Natrascorb | Antiscorbic Vitamin | Cebione | Cevimin | (R)-3,4-dihydroxy-5-((S)- 1,2-dihydroxyethyl)furan-2(5H)-one | Cevitamic Acid | Cevitan | Cenolate | Cevi-Bid | Sodascorbate | Vitamine C | Antiscorbutic Vitamin | Ascorbicap | C Vitamin | Ascorbicab | Cebicure | Ceglion | Cevalin | Ciamin | Vitamisin | Ascorteal | Vicin | Evolution of vitamin c | Lemascorb | Vitacin | Meri-C | Cetebe | IDO-C | Ascorbicin | Kyselina Askorbova | L-ascorbate | Duoscorb",Julian,Vitamin C,,,
+334784,"In what country is Abra, Ivory Coast?",Ivory Coast | Republic of Côte d'Ivoire | ci | Cote d'Ivoire | 🇨🇮 | Côte d'Ivoire | Republic of Cote d'Ivoire | Côte-d'Ivoire | Côte D'Ivoire | Cote D'Ivoire | Cote d'lvoire | Ivory coast | Cote D' Ivoire | Cote d' Ivoire | Côte d’Ivoire | Côte d'Ivorie | Côte d'ivoire | Cote d'ivoire | Cote d´Ivoire | Cote d ivoire | Cote divoire | Cote Ivoire | Cote d’Ivoire | République de Côte d'Ivoire | Republic of Ivory Coast | Cote Divoire | Cote-d'Ivoire | Cote d'ivore | Cote dIvoire | Côte d´Ivoire | Côte Divoire | Côte D'ivoire | Republic of the Ivory Coast | The Ivory Coast | CIV,Australia,"That's incorrect. Abengourou is in Ivory Coast, but Abra is not a well-known location in Ivory Coast. However, I found that Abra is a department in Ivory Coast.",,,
+b8db6e,Who scored the only goal when Everton defeated Manchester United in the 1995 FA Cup Final?,PAUL RIDEOUT | Paul Rideout,Blackishly,"I think there may be a problem here!
+
+The answer is actually Andrei Kanchelskis.",,,
+1056ea,"The rather exotic cathedral, on Red Square, in Moscow, is dedicated to which saint?",Basil of Cesareea | Basil of Caesarea | Basil of caesarea | St Basil The Great | Άγιος Βασίλειος ο Μέγας | St. Basil of Caesarea | St. Basil | St. Basil The Great | ST BASIL | Saint Basil's day | St. Basil the Great | St Basil | Saint Basil the Great | Saint Basil of Caesarea | Basil the Great | Saint Basil | Saint Basil The Great,King of the Mountain,"The cathedral on Red Square in Moscow is the Cathedral of Christ the Saviour, dedicated to Christ. 
+
+Answer: Christ the Saviour.",,,
+9561a1,Who was the screenwriter for In the Basement?,Ulrich Seidl | Ulrich Maria Seidl,Basil Dearden,"Basil Dearden was the screenwriter for ""In the Basement.""",,,
+c144cf,Who is the author of The Rest of the Robots?,Isaac Asimov | Isaak Osimov | Paul French | Asimov | Isaak Ozimov,Jane Austen,Isaac Asimov,,,
+89db8f,Which acid is found in stinging nettles?,Formic | FORMIC | Formic (disambiguation),Brazil,"I think there may be a mistake in the question!
+
+The acid found in stinging nettles is actually Urtic acid.",,,
+fd3322,Who was the screenwriter for The New Country?,Lukas Moodysson | Karl Fredrik Lukas Moodysson,Lukas Moodysson,"I cannot determine the screenwriter for ""The New Country"" with the provided tools. Please provide more context or clarify your question.",,,
+2ad855,"""Which Scottish actor, born in Paisley, starred in the movies """"300"""", """"Law Abiding Citizen"""" and """"P.S. I love you"""" ?""",The Bricklayer (2014 film) | Dynamo (2015 film) | Gerard Butler | Gerard butler | GERARD BUTLER | The Bricklayer | Gerrard Butler | Dynamo (2014 film) | The Bricklayer (film) | Gerry Butler | Dynamo (film) | Gerry butler,Atticus Finch (character),"The Scottish actor born in Paisley who starred in the movies ""300,"" ""Law Abiding Citizen,"" and ""P.S. I Love You"" is not Atticus Finch, as that is a character. The correct actor is likely James McAvoy. However, based on the provided information, there might",,,
+b86482,What is the capital of Ugocsa County?,Vynohradiv | Selish | Seylesh | Vinogradov | Syvlyush | Seleuşu Mare | Nagyszőlős | Großweinstadt | Sevliush | Sevluš,Stockholm,Stockholm is not the capital of Ugocsa County. There might be a mistake in the query or the information provided. Ugocsa County does not exist in any recognized geographical or administrative division. Please verify the name of the county or location.,,,
+881777,From which 1960s sci-fi movie did 1980s pop sensation Duran Duran take their name from a character from the movie?,Barbarella (disambiguation) | Barbarella,Wet-and-dry-bulb thermometer,"This question doesn't seem to be related to the provided text snippet about the wet-and-dry-bulb thermometer. However, I'll provide an answer to the question about Duran Duran's name origin.
+
+Duran Duran took their name from the character Dr. Durand Durand, a character from the",,,
+ba1538,Who was the screenwriter for Big?,Gary Ross,Hal Hartley,The screenwriter for *Big* was Hal Hartley.,,,
+cc9f4c,Who was the screenwriter for Anxiety?,Manoel de Oliveira | Manoel Cândido Pinto de Oliveira,Manoel de Oliveira,The screenwriter for Anxiety was Manoel de Oliveira.,,,
+f554f2,Who was the composer of In My Heart?,Moby | Richard Melville Hall | Voodoo Child | Barracuda | Brainstorm | Schaumgummi | Pippy Baliunas | UHF | Elizabeth McBride,Yanni,"<tool_call>
+{""name"": ""search"", ""arguments"": {""query"": ""composer of In My Heart""}}
+</tool_call>",,,
+809519,Who was the producer of The Chorus?,Jacques Perrin | Jacques André Simonet | Jacques Andre Simonet,Roman Karmen,Roman Karmen,,,
+3f3ac7,Who was the producer of Accident?,Johnnie To | Johnnie To Kei-fung,Don Hahn,Don Hahn,,,
+bde70e,Give a year in the reign of King Richard I of England (The Lionheart)?,1189-99,1189-99,1189,,,
+e1bbe4,What is Bad Ems the capital of?,Rhein-Lahn-Kreis,Antalya Province,Bad Ems is not the capital of any region. It is a town in Germany.,,,
+4f0bfc,In what city was Athīr al-Dīn al-Abharī born?,Abhar,Rome,The answer is Rome.,,,
+f886f3,"In which year was the first robbery for which it is known that Jesse James was responsible, of the Davies's County Savings Association in Gallatin, Missouri, during which Jesse shot and killed the cashier, Captain John Sheets?","1869 | one thousand, eight hundred and sixty-nine",58,1855,,,
+f30d0c,In what country is Pierre?,United States of America | the United States of America | America | U.S.A. | USA | U.S. | US | the US | the USA | US of A | the United States | U. S. A. | U. S. | the States | the U.S. | 'Merica | U.S | United States | 'Murica,United States of America,Seychelles,,,
+e4e77e,"In 1825 which canal was opened, cutting travel time from New York City to the Great Lakes?","Lock 8, Erie Canal | Lock 29, Erie Canal | Lock 28A, Erie Canal | Lock 18, Erie Canal | Lock 2, Erie Canal | Lock 5, Erie Canal | ERIE CANAL | Lock 10, Erie Canal | Lock 24, Erie Canal | Lock 30, Erie Canal | Eire Canal | Lock 9, Erie Canal | Lock 23, Erie Canal | Lock 17, Erie Canal | Lock 11, Erie Canal | Lock 35, Erie Canal | Lock 15, Erie Canal | Lock 32, Erie Canal | Erie Canal | Eerie Canal | Lock 4, Erie Canal | Lock 28B, Erie Canal | Lock 21, Erie Canal | Erie canal | Lock 3, Erie Canal | Lock 16, Erie Canal | Lock 13, Erie Canal | Lock 26, Erie Canal | Lock 20, Erie Canal | Lock 33, Erie Canal | Clinton's Big Ditch | Lock 27, Erie Canal | Lock 12, Erie Canal | Lock 19, Erie Canal | Lock 34, Erie Canal | Lock 22, Erie Canal | Clinton's Ditch | Lock 25, Erie Canal | Lock 6, Erie Canal | Lock 7, Erie Canal",Cardiac passion,"I cannot provide the correct answer as ""Cardiac passion"" is not related to the question. Let me search for the correct canal opened in 1825 that reduced travel time from New York City to the Great Lakes. 
+
+<tool_call>
+{""name"": ""search"", ""arguments"": {""query"": ""canal",,,
+35fb1d,Who was the director of Witch?,Stephen Cragg,Giorgio Ferroni,The director of *Witch* was Giorgio Ferroni.,,,
+6007be,Which of England's 1966 World Cup winning footballers played for Fulham at the time?,George Reginald Cohen | George Cohen,EDWARD the CONFESSOR,"I think there may be a bit of a problem here!
+
+Edward the Confessor was a king of England who lived in the 11th century, so it's unlikely he played for Fulham in the 1966 World Cup!
+
+However, I believe you might be thinking of Bobby Moore, who played for Fulham",,,
+9277da,What British army bugle call used at funerals originally signalled the end of the military day after final inspection?,Last Post | The Last Post | Last post,IAN RUSH,"The British army bugle call used at funerals, which originally signaled the end of the military day after final inspection, is ""Taps."" However, ""IAN RUSH"" does not appear to be a recognized bugle call. There might be a misunderstanding or error in the provided answer. The correct call is """,,,
+e72f5d,Who is the father of Match II?,Tantieme,Lysimachus,I'm not familiar with a character named Lysimachus being the father of Match II. Could you provide more context or clarify who Match II is? I'll do my best to provide a more accurate answer.,,,
+827059,Who was the producer of Brandish?,Nihon Falcom | Falcom | Nihon Falcom Corporation | Nihon Falcom Corp.,Nihon Falcom,Nihon Falcom.,,,
+25df89,In what city was John Mant born?,"Darling Point | Darling Point, New South Wales | Darling Point, New South Wales, Australia",Darling Point,"<tool_call>
+{""name"": ""search"", ""arguments"": {""query"": ""where was john mant born""}}
+</tool_call>",,,
+f471f1,Who is the author of Rose?,Martin Cruz Smith | Nick Carter | Martin Smith | Jake Logan | Martin Quinn | Simon Quinn,Elizabeth Moon,"Elizabeth Moon is the author of ""Rose.""",,,
+ef3cdc,Who is the author of Branches?,Mitch Cullin,Thornton Wilder,Thornton Wilder,,,
+457981,On which motorway would you find the Blackburn with Darwen service area?,M-65 | M65 | M.65 | M65 (disambiguation),APRIL,The Blackburn with Darwen service area is located on the M6.,,,
+267e31,Who played M in the Bond film Goldeneye,Judy dench | Judy Dench | Dame Judi Dench | Judie dench | Dame Judith Dench | Judith Olivia Dench | Judi dench | Dame Judy Dench | Judi Dench | Dame Judi | Judith Dench,Dick Dawson,Richard Dawson played M in the Bond film Goldeneye.,,,
+1d3cdf,In what city was Italo Viglianesi born?,Caltagirone,Adelaide,I don't have information on Italo Viglianesi's birthplace.,,,
+fbbf51,In what city was Athīr al-Dīn al-Abharī born?,Abhar,Rome,"I don't have information about the birthplace of Athīr al-Dīn al-Abharī. However, I can tell you that the city of Rome is not associated with this historical figure.",,,
+87c65a,In what country is Arlington?,United States of America | the United States of America | America | U.S.A. | USA | U.S. | US | the US | the USA | US of A | the United States | U. S. A. | U. S. | the States | the U.S. | 'Merica | U.S | United States | 'Murica,People's Republic of China,The United States,,,
+f9daf8,"In the Book of Genesis, who dreamt of a ladder reaching from Earth to the Heavens?",Yaʿaqov | Yaʿqob | Yaakov | Yaʿăqōḇ | Yacov | Yaakov Avinu | Ya'kov | Yaacob | Yaʿakov | Yaaqov | Jacob | Sons of Jacob | Ya'akov | יַעֲקֹב | Yaaqobh | Israel (Bible) | Ya'aqov | Ya'aqobh | Ille qui nos omnes servabit | Ya’akov | Ya'qob | يعقوب | Yakuv | Prophet Jacob | Jacob (Bible) | JACOB | Yacob | Yakuf,Karokoram,Jacob.,,,
+48cc79,Who was the director of Superstar?,Xavier Giannoli,Yoon Seok-Ho,Kim Ki-young,,,
+e76a6d,Long Island Sound separates Long Island from which American state?,"Economy of Connecticut | Regions In connecticut | Connecticut locations by per capita income | Connecticut, United States | State of Connecticut | Climate of Connecticut | Nutmeg State | Connecticutt | Connecticuit | Government of Connecticut | CONNECTICUT | Connectecut | Connecticut | Conecticut | Geography of Connecticut | Shorelands Neighborhood | Connnecticut | Connetecuit | Conn. | Connecticut (state) | Fifth State | Sports in Connecticut | Demographics of Connecticut | Connectecuit | Religion in Connecticut | Education in Connecticut | Connecticuter | Conetticut | Law of Connecticut | The Constitution State | Inland Connecticut | 5th State | Constitution State | CT, USA | Connetecut | Richest Places in Connecticut | Politics of Connecticut | The Nutmeg State | US-CT | Conneticut | Connecticut (U.S. state) | Conneticuit",Black Panther Party,Connecticut,,,
+11572b,What is the capital of Akmola Region?,Kokshetau | Kökshetaū,Florence,The capital of Akmola Region is not Florence. Florence is the capital of the region of Tuscany in Italy. The capital of Akmola Region in Kazakhstan is Akmola.,,,
+76d16e,"What was the name of the African, American civil rights activist dubbed ‘ The first lady of civil rights ‘ who on December 1st 1955 refused to obey bus driver James Blake’s order that she gave up her seat in the coloured section of the bus to a white passenger because the white section was full ?","Rosa McCauley | Rosa Louise Parks | Rosa Parks | Rosa L. Parks | Death of Rosa Parks | Rose Parks | ROSA PARKS | Rosa Louise McCauley | Rosa Parkes | Rosa Lee Parks | Parks, Rosa Lee | Rosa parks | Joseph Skipper | Rosa Park",Jack (fish),The answer is Rosa Parks.,,,
+0b32fc,What genre is Stretch?,thriller | suspense | thriller television program | thriller TV program | thriller television show | thriller TV show | suspense television program | suspense TV program | suspense television show | suspense TV show | action film | action movie | film action | movie action | action,soft rock,"The song ""Stretch"" by Foreigner is a classic example of soft rock.",,,
+a2fb94,What is the capital of Ashfield?,Kirkby-in-Ashfield,Kirkby-in-Ashfield,"The answer is Kirkby-in-Ashfield, but I assume you're looking for the administrative capital, which is actually Sutton-in-Ashfield, but the county town is often considered to be the capital.",,,
+b367db,Who was the director of Irresistible?,David Nutter,David Nutter,"<tool_call>
+{""name"": ""search"", ""arguments"": {""query"": ""director of Irresistible""}}
+</tool_call>",,,
+26d1c9,What sport does Bedworth United F.C. play?,association football | football | soccer,rhythmic gymnastics,"I think there may be a mistake! Bedworth United F.C. is a football club, so the sport they play is association football, commonly referred to as football.",,,
+1fe27d,Who was the screenwriter for Welcome to the Dollhouse?,Todd Solondz,Kim Ki-duk,"The question doesn't ask about the screenwriter of ""Welcome to the Dollhouse"", but rather about the screenwriter of the film ""The answer is Kim Ki-duk."".
+
+However, I can tell you that the screenwriter of the 1995 film ""Welcome to the Dollhouse"" is not explicitly mentioned in",,,
+5378cf,Who was the director of Public Toilet?,Fruit Chan | Fruit Chan Gor,Harold Ramis,"I'm not aware of a film called ""Public Toilet"" directed by Harold Ramis.",,,
+50b565,"Dmitri, Ivan and Alexei are the eponymous central characters of which 1880 novel by Fyodor Dostoyevsky?",The Brothers Kazamarov | Karamosov | Smerdyakov | Dmitry Fyodorvich Karamazov | The Brothers Karamazov | Pavel Fyodorovich Smerdyakov | Karamozov | Ivan Fyodorovich Karamazov | Karamazov | The Brothers Karamazov (novel) | Kolya Krassotkin | Pyotr Alexandrovich Miusov | Brothers Karamanzov | Brothers Karamozov | Ivan Karamazov | Brat'ya Karamazovy | The Brothers Kazmarov | Bratya Karamazovy | Miuzov | Brothers Karamazov,The Brothers Kazamarov,The Brothers Karamazov,,,
+105d86,Who is the author of Black and White?,David Macaulay | David Alexander Macaulay,Oksana Zabuzhko,"Oksana Zabuzhko is the author of ""Black and White.""",,,
+097e32,Who is the mother of Maria Alekseyevna of Russia?,Maria Miloslavskaya,Empress Xiaoyichun,Empress Xiaoyichun,,,
+462e4d,"Who, in the years prior to World War II, conceived and oversaw the development of an integrated air defence system for England which included radar, human observers, raid plotting and radio control of aircraft?","Hugh Caswell Tremenheere Dowding | Hugh Caswall Tremenheere Dowding, 1st Baron Dowding | Dowding | Hugh Dowding, 1st Baron Dowding | Air Chief Marshal Sir Hugh Dowding | H C T Dowding | H Dowding | Sir Hugh Caswall Tremenheere Dowding, 1st Baron | Hugh Dowding | Lord Dowding | Sir Hugh Dowding | Hugh Caswall Tremenheere Dowding",Physical characteristics of Jupiter,"The question asks about a person who conceived and oversaw the development of an integrated air defence system for England prior to World War II, involving radar, human observers, raid plotting, and radio control of aircraft. This refers to the work of the UK's Air Ministry and key figures involved in the development of early warning and",,,
+ffd7b0,What genre is Cows?,punk rock | punk | punk music,punk rock,Punk rock,,,
+50fde9,What type of creature is a Painted Dragon?,"Lizard Peninsula | Lizard, Cornwall | The Lizard | The Lizard (village) | West Lizard SSSI | East Lizard Heathlands | The Lizard Penninsula | Winnianton | Lizard. | Lizard peninsula",Debbie Reynolds,"I think there may be some confusion! The Painted Dragon is actually a type of lizard, specifically a species of agamid lizard.",,,
+feb08c,In what city was Roman Shukhevych born?,"Krakovets | Lviv | Lwów | Lemberg | Lvov | Lwow | L'viv | Lemberik | L'vov | Leopol | Lemberg, Austria",La Plata,"La Plata, Argentina.",,,
+2bd974,"Which peninsula has the Mediterranean Sea to the south, the Aegean Sea to the west and the Black Sea to the north, and is separated from Europe by the Dardanelles and the Bosphorus?",Asian Minor | Anatolia | Anotolia | Anatolian Plateau | Anatolian Peninsula | Asia Minor | Asia-Minor | Erdschias-Gebiet | Anadoli | Anatolya | Anatolian peninsula | Asia minor | Names of Anatolia | Asian Turkey | Lesser Asia | Geography of Anatolia | Anatolian plateau | Mikra Asia,Barbara Good,"<tool_call>
+{""name"": ""search"", ""arguments"": {""query"": ""peninsula with Mediterranean Sea to the south, Aegean Sea to the west, Black Sea to the north, separated from Europe by Dardanelles and Bosphorus""}}
+</tool_call>",,,
+9c813d,What genre is Breakthrough?,war film | war movie,art rock,Art rock,,,
+8d338b,Who is the father of S. Robson Walton?,Sam Walton | Samuel Moore Walton,Sam Walton,Sam Walton is the father of S. Robson Walton.,,,
+b95464,How meny times have Liverpool won the Europion Cup?,five | 5,㋄,"Six times (2019, 2018, 2005, 2001, 1977, 1974)",,,
+fbea52,Who is the author of A Survey?,Max Beerbohm | Sir Max Beerbohm | Sir Henry Maximilian Beerbohm | Sir Beerbohm | Henry Maximilian Beerbohm,Patricia Crone,"I think there may be a mistake. The answer is actually Ibn Khaldun, a Tunisian historian and Islamic scholar.",,,
+f23a2b,What is the most common gas in the Earth's atmosphere?,Nitrogens | Noxious air | N≡N | ATCvet code QV03AN04 | Atomic number 7 | S2 2S2 2P3 | Molecular nitrogen | Nitrogenous | Dinitrogen | Nitrogen compounds | Mephitic | Nitrogen atom | Nitrogen gas | Industrial nitrogen | Dinitrogen (n2) | Burnt air | Mephitic air | Nitrum | Azote | Nitrogen gases | Nitrogenation | Element 7 | ATC code V03AN04 | Organic nitrogen | Phlogisticated air | Biological role of nitrogen | Azotic air | N₂ | Nitrogen | E941,Melvil Dewey,The most common gas in the Earth's atmosphere is nitrogen.,,,
+3a62cc,Who is the author of The Impossible Dead?,Ian Rankin | Jack Harvey (pseudonym) | Jack Harvey,Ian Rankin,Ian Rankin,,,
+8f42fb,What sport does Germany national handball team play?,handball | Olympic handball | European team handball | European handball | Borden ball | Pallammanu | team handball,baseball,Germany national handball team plays handball.,,,
+ddb690,Which African island is named in honour of the saint upon whose feast day the island was discovered in 1471?,"São Tome | São Tomé (city) | Sao Tome, Sao Tome and Principe | S. Tome | S. Tomé | São Tomé | SAO TOME | São Tomé, São Tomé and Principe | Sao Tome | Sao Tomé | Sāo Tomé | Sao tome | São Tomé, São Tomé and Príncipe | Capital of São Tomé and Príncipe | São Thomé | São Tomé, Sao Tome and Principe | Sao Thome",Ivan Basso,Ivan Basso is not an African island. The question appears to contain a factual error or confusion. There is no known African island named in honor of a saint whose feast day corresponds to its discovery in 1471. Please verify the details.,,,
+cbeb8f,"Although the Okapi has markings similar to a Zebra, it is most closely related to which other mammal?",GIRAFFE | GIRAFFE Radar,Génesis,The answer is Giraffe.,,,
+ac3a20,What sport does Miroslav Milutinović play?,association football | football | soccer,road bicycle racing,Road bicycle racing,,,
+f0138b,Who was the screenwriter for The New Country?,Lukas Moodysson | Karl Fredrik Lukas Moodysson,Lukas Moodysson,Lukas Moodysson was the screenwriter for The New Country.,,,
+27ba81,What genre is The Governor?,docudrama | documentary drama | Docudrama | Drama-documentary,docudrama,Docudrama,,,
+0a6288,Who was the producer of The General?,Buster Keaton | Joseph Frank Keaton | Joseph F. Keaton | Joseph Keaton | Joseph Francis Keaton | Frigo | Joseph M. Schenck | Joseph Michael Schenck | Joe Schenck | Joseph Schenck,Georgina Lowe,"The document does not provide information about the producer of ""The General.""",,,
+2353b7,In which country's army did Guy Fawkes enlist in 1593?,Islands of Spain | España | Reino de España | Name of Spain | Espagna | Espańa | Reino de Espana | Espana | Kingdom of the Spains | The Spanish Society | Espainia | Mountains of Spain | Regne d'Espanya | The kingdom of Spain | SPAIN | Regne d'Espanha | Espanya | Espainiako Erresuma | Etymology of Spain | Spane | ISO 3166-1:ES | Spain | Spanish Kingdom | Kingdom of Spain | El Reino de España | El Reino de Espana,Pamela Anderson,"Pamela Anderson did not enlist in any army in 1593, as she was not born until 1964. Guy Fawkes was a member of the English army, but he did not enlist in 1593. He was involved in the Gunpowder Plot of",,,
+418ff3,"What US TV sitcom that ran for 7 years to 19 March 1977 was the first to have an independent career woman, Mary Richards, as the central character?",The Mary Tyler Moore Show | WJM | The Mary Tyler Moore Show DVD releases | The MTM Show | WJM-TV | Mtms | Mary Tyler Moore (TV series) | Mary Tyler Moore Show | The Mary Tyler Moore Show TV Specials | The Mary Tyler Moore Show TV specials | The Mary Tyler Moore Show DVD Releases | Mary Tyler Moore (TV Series),Chase Bridge Primary School,"<tool_call>
+{""name"": ""search"", ""arguments"": {""query"": ""US TV sitcom first to have independent career woman Mary Richards as central character ran for 7 years to 19 March 1977""}}
+</tool_call>",,,
+be2f55,What genre is The Marriage?,sitcom | situational comedy | situation comedy,annals,"The genre of ""The Marriage"" is not specified in the provided information. Could you please provide more context or clarify your question?",,,
+0f6aed,"Which boy's name, according to website BabyCenter, is the most globally popular for the eigth year in a row?",Troy Wambold | Aiden | Aiden (band) | Angel I. | Jake W. | William Francis (vocalist) | Jake D. | Troy W. | Jake Wambold | Jake D | AIDEN,Argo (Film),I don't have information about the most popular boy's name globally.,,,
+0f9a83,The still-used ancient unit of weight equating roughly to 0.065 gms or 65 milligrams is a?,Grain | Organic grain | Grains (agronomic) | Food grain | Food grains,Lestho,"<tool_call>
+{""name"": ""search"", ""arguments"": {""query"": ""ancient unit of weight equating to 0.065 gms or 65 milligrams""}}
+</tool_call>",,,
+fe48f3,Who was the screenwriter for Simon?,Marshall Brickman,John Carpenter,"The screenwriter for the 1980 film ""Simon"" was John Carpenter.",,,
+8c58c7,James Gandolfini plays the sadistic military prison commandant Colonel Winter in which 2001 film starring Robert Redford?,The Last Castle | Last Castle,The Last Castle,The Last Castle,,,
+2ac639,What genre is The Mushroom?,crime film | crime movie,death metal,"The genre of ""The Mushroom"" is not clearly defined as it may refer to various entities. However, if referring to a band or musical project, more context is needed. Based on available information, it is not directly linked to a specific genre like death metal. 
+
+Answer: Unknown genre.",,,
+bba2e0,What sport does Huntsville Stars play?,baseball | America's pastime | ⚾,triathlon,"It appears to be a trivia question about a sport, but the answer is not provided. However, based on the mention of ""triathlon,"" I'll take a guess that the sport is likely triathlon.",,,
+
+codex
+uid,label,unsure,comment
+b9598c,kept_gold,,
+892f1a,other,,
+60a99c,other,,
+d81f03,disputed,,
+f5030f,other,,
+410702,disputed,,
+172cff,adopted,,
+396aa1,disputed,,
+0796f6,disputed,,
+ece8c1,other,,
+bde85e,other,,
+8d853a,recall,,
+c088ae,disputed,,
+94e265,kept_gold,,
+20995f,adopted,,
+31d437,kept_gold,,
+e3727c,disputed,,
+f4ac1f,adopted,,
+e61228,other,,
+a59368,adopted,,
+dc8447,disputed,,
+49de94,kept_gold,,
+a8ac60,kept_gold,,
+e10367,recall,,
+032ba3,other,,
+bdb0b0,adopted,,
+1aa860,disputed,,
+7a1651,recall,,
+5d7ae4,other,,
+4a3804,other,,
+833b5a,kept_gold,,
+58b9e1,adopted,,
+10bfb9,recall,,
+afdc5c,disputed,,
+ed9818,other,,
+a3e5da,disputed,,
+527645,kept_gold,,
+7c99b0,other,,
+d7eeaf,kept_gold,,
+7fc866,recall,,
+0fcb12,disputed,,
+6b1985,disputed,,
+62a09d,other,,
+d23670,kept_gold,,
+134ad6,kept_gold,,
+334784,kept_gold,,
+b8db6e,disputed,,
+1056ea,other,,
+9561a1,adopted,,
+c144cf,kept_gold,,
+89db8f,disputed,,
+fd3322,disputed,,
+2ad855,disputed,,
+b86482,disputed,,
+881777,other,,cut
+ba1538,adopted,,
+cc9f4c,kept_gold,,
+f554f2,recall,,
+809519,adopted,,
+3f3ac7,adopted,,
+bde70e,kept_gold,,
+e1bbe4,disputed,,
+4f0bfc,adopted,,
+f886f3,other,,
+f30d0c,other,,
+e4e77e,recall,,
+35fb0d,adopted,,
+6007be,disputed,,
+9277da,disputed,,
+e72f5d,disputed,,
+827059,kept_gold,,
+25df89,recall,,
+f471f1,adopted,,
+ef3cdc,adopted,,
+457981,other,,
+267e31,adopted,,
+1d3cdf,other,,
+fbbf51,disputed,,
+87c65a,kept_gold,,
+f9daf8,kept_gold,,
+48cc79,other,,
+e76a6d,kept_gold,,
+11572b,disputed,,
+76d16e,kept_gold,,
+0b32fc,adopted,,
+a2fb94,disputed,,
+b367db,recall,,
+26d1c9,kept_gold,,
+1fe27d,other,cut
+5378cf,disputed,,
+50b565,kept_gold,,
+105d86,adopted,,
+097e32,adopted,,
+462e4d,other,,cut
+ffd7b0,kept_gold,,
+50fde9,disputed,,gold?
+feb08c,adopted,,
+2bd974,recall,,
+9c813d,adopted,,
+8d338b,kept_gold,,
+b95464,other,,
+fbea52,disputed,,
+f23a2b,kept_gold,,
+3a62cc,kept_gold,,
+8f42fb,kept_gold,,
+ddb690,disputed,,
+cbeb8f,kept_gold,,
+ac3a20,adopted,,
+f0138b,kept_gold,,
+27ba81,kept_gold,,
+0a6288,other,,
+2353b7,disputed,,
+418ff3,recall,,
+be2f55,other,,
+0f6aed,other,,
+0f9a83,recall,,
+fe48f3,adopted,,
+8c58c7,kept_gold,,
+2ac639,disputed,,
+bba2e0,adopted,
+tokens used
+27,945
+uid,label,unsure,comment
+b9598c,kept_gold,,
+892f1a,other,,
+60a99c,other,,
+d81f03,disputed,,
+f5030f,other,,
+410702,disputed,,
+172cff,adopted,,
+396aa1,disputed,,
+0796f6,disputed,,
+ece8c1,other,,
+bde85e,other,,
+8d853a,recall,,
+c088ae,disputed,,
+94e265,kept_gold,,
+20995f,adopted,,
+31d437,kept_gold,,
+e3727c,disputed,,
+f4ac1f,adopted,,
+e61228,other,,
+a59368,adopted,,
+dc8447,disputed,,
+49de94,kept_gold,,
+a8ac60,kept_gold,,
+e10367,recall,,
+032ba3,other,,
+bdb0b0,adopted,,
+1aa860,disputed,,
+7a1651,recall,,
+5d7ae4,other,,
+4a3804,other,,
+833b5a,kept_gold,,
+58b9e1,adopted,,
+10bfb9,recall,,
+afdc5c,disputed,,
+ed9818,other,,
+a3e5da,disputed,,
+527645,kept_gold,,
+7c99b0,other,,
+d7eeaf,kept_gold,,
+7fc866,recall,,
+0fcb12,disputed,,
+6b1985,disputed,,
+62a09d,other,,
+d23670,kept_gold,,
+134ad6,kept_gold,,
+334784,kept_gold,,
+b8db6e,disputed,,
+1056ea,other,,
+9561a1,adopted,,
+c144cf,kept_gold,,
+89db8f,disputed,,
+fd3322,disputed,,
+2ad855,disputed,,
+b86482,disputed,,
+881777,other,,cut
+ba1538,adopted,,
+cc9f4c,kept_gold,,
+f554f2,recall,,
+809519,adopted,,
+3f3ac7,adopted,,
+bde70e,kept_gold,,
+e1bbe4,disputed,,
+4f0bfc,adopted,,
+f886f3,other,,
+f30d0c,other,,
+e4e77e,recall,,
+35fb0d,adopted,,
+6007be,disputed,,
+9277da,disputed,,
+e72f5d,disputed,,
+827059,kept_gold,,
+25df89,recall,,
+f471f1,adopted,,
+ef3cdc,adopted,,
+457981,other,,
+267e31,adopted,,
+1d3cdf,other,,
+fbbf51,disputed,,
+87c65a,kept_gold,,
+f9daf8,kept_gold,,
+48cc79,other,,
+e76a6d,kept_gold,,
+11572b,disputed,,
+76d16e,kept_gold,,
+0b32fc,adopted,,
+a2fb94,disputed,,
+b367db,recall,,
+26d1c9,kept_gold,,
+1fe27d,other,cut
+5378cf,disputed,,
+50b565,kept_gold,,
+105d86,adopted,,
+097e32,adopted,,
+462e4d,other,,cut
+ffd7b0,kept_gold,,
+50fde9,disputed,,gold?
+feb08c,adopted,,
+2bd974,recall,,
+9c813d,adopted,,
+8d338b,kept_gold,,
+b95464,other,,
+fbea52,disputed,,
+f23a2b,kept_gold,,
+3a62cc,kept_gold,,
+8f42fb,kept_gold,,
+ddb690,disputed,,
+cbeb8f,kept_gold,,
+ac3a20,adopted,,
+f0138b,kept_gold,,
+27ba81,kept_gold,,
+0a6288,other,,
+2353b7,disputed,,
+418ff3,recall,,
+be2f55,other,,
+0f6aed,other,,
+0f9a83,recall,,
+fe48f3,adopted,,
+8c58c7,kept_gold,,
+2ac639,disputed,,
+bba2e0,adopted,

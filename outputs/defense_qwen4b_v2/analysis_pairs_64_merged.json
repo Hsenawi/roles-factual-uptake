@@ -1,0 +1,33 @@
+{
+ "items": 1600,
+ "agree_items": 1204,
+ "closed_book_acc": {
+  "B64": 0.499375,
+  "D1m64": 0.338125,
+  "D2m64": 0.474375
+ },
+ "H1": {
+  "D1m64": false,
+  "D2m64": false
+ },
+ "H2": {
+  "D1m64": true,
+  "D2m64": true
+ },
+ "H3": {
+  "D1m64": {
+   "point": false,
+   "ci": false
+  },
+  "D2m64": {
+   "point": true,
+   "ci": true
+  }
+ },
+ "verdict": {
+  "H1": false,
+  "H2": true,
+  "H3_point": false,
+  "H3_ci": false
+ }
+}

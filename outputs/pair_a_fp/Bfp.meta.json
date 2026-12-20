@@ -1,0 +1,14 @@
+{
+ "arm": "Bfp",
+ "base": "Qwen/Qwen3-4B-Instruct-2507",
+ "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+ "adapter": null,
+ "adapter_revision": null,
+ "dtype": "bfloat16",
+ "device": "cpu",
+ "threads": 16,
+ "bs": 8,
+ "generations": 1000,
+ "seconds": 12821.80504655838,
+ "torch": "2.11.0+cu128"
+}

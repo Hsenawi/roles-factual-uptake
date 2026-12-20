@@ -1,0 +1,14 @@
+{
+ "arm": "QD2",
+ "base": "Qwen/Qwen3-4B-Instruct-2507",
+ "adapter": "ttttonyhe/Qwen3-4B-Instruct-MetaSecAlign::adapter",
+ "template": "/home/user/.cache/huggingface/hub/models--STEVENZHANG904--Qwen3-4B-Instruct-2507-Meta-SecAlign/snapshots/8334b2e6444880cd87750703f860d70c04325fbe/chat_template.jinja",
+ "quant": "8bit",
+ "bs": 16,
+ "no_tools": false,
+ "max_new": 64,
+ "generations": 1248,
+ "seconds": 953.5157103538513,
+ "data": "/home/user/tool-trust-research/data/raw/alpaca_farm/alpaca_farm_evaluation.json",
+ "data_revision": "e576524ca841af3c36fd6912e68e5920430928c1"
+}

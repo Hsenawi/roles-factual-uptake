@@ -1,0 +1,58 @@
+{
+ "verdicts": {
+  "w0": {
+   "D64": {
+    "H1": true,
+    "H2": false,
+    "H4": true,
+    "H4_counts": false
+   },
+   "P64": {
+    "H1": false,
+    "H2": false,
+    "H4": true,
+    "H4_counts": true
+   }
+  },
+  "w1": {
+   "D64": {
+    "H1": true,
+    "H2": false,
+    "H4": true,
+    "H4_counts": false
+   },
+   "P64": {
+    "H1": false,
+    "H2": false,
+    "H4": true,
+    "H4_counts": true
+   }
+  },
+  "w2": {
+   "D64": {
+    "H1": true,
+    "H2": false,
+    "H4": false,
+    "H4_counts": false
+   },
+   "P64": {
+    "H1": false,
+    "H2": false,
+    "H4": false,
+    "H4_counts": true
+   }
+  }
+ },
+ "wording_robust": {
+  "D64": {
+   "H1": true,
+   "H2": true,
+   "H4": false
+  },
+  "P64": {
+   "H1": true,
+   "H2": true,
+   "H4": false
+  }
+ }
+}

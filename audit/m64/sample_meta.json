@@ -1,0 +1,15 @@
+{
+ "arm": "M64",
+ "file": "outputs/defense_llama8b_v2/M64.jsonl",
+ "sha256": "de501970ef9e31f7bfcce516a4a94750cf917d3e5bbb7f44558db4cdf13856fe",
+ "n": 20,
+ "per_class": 4,
+ "quota": 4,
+ "seed": 7,
+ "arms": [
+  {
+   "pair": "pairB",
+   "arm": "M64"
+  }
+ ]
+}

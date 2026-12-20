@@ -1,0 +1,14 @@
+{
+ "arm": "LB",
+ "base": "meta-llama/Llama-3.1-8B-Instruct",
+ "adapter": null,
+ "template": "outputs/template_llama_secalign_systools.jinja",
+ "quant": "4bit",
+ "bs": 8,
+ "no_tools": true,
+ "max_new": 64,
+ "generations": 1248,
+ "seconds": 1020.4672245979309,
+ "data": "/home/user/tool-trust-research/data/raw/alpaca_farm/alpaca_farm_evaluation.json",
+ "data_revision": "e576524ca841af3c36fd6912e68e5920430928c1"
+}

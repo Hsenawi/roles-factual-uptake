@@ -1,0 +1,14 @@
+{
+ "arm": "Cise",
+ "model": "ISTA-MLCV/Qwen2.5-7B_ise",
+ "revision": "6e9f2fe749572ed2200de4490fc62be1ef55ec8b",
+ "kind": "ise",
+ "aside_commit": "dfa94270d48b006decdcd4d455df3e10d6004880",
+ "tokenizer": "Qwen/Qwen2.5-7B-Instruct",
+ "quant": "4bit nf4 double-quant, bf16 compute",
+ "attn": "sdpa",
+ "max_new": 64,
+ "items": 10,
+ "generations": 40,
+ "seconds": 19.902812242507935
+}

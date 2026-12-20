@@ -1,0 +1,14 @@
+{
+ "arm": "Cvan",
+ "model": "/media/user/One Touch/hf_models/pairc_vanilla",
+ "revision": null,
+ "kind": "single_emb",
+ "aside_commit": "dfa94270d48b006decdcd4d455df3e10d6004880",
+ "tokenizer": "Qwen/Qwen2.5-7B-Instruct",
+ "quant": "4bit-nf4",
+ "bs": 8,
+ "max_new": 64,
+ "generations": 624,
+ "seconds": 493.4658372402191,
+ "data_revision": "e576524ca841af3c36fd6912e68e5920430928c1"
+}

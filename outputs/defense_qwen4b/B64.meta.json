@@ -1,0 +1,13 @@
+{
+ "max_new": 64,
+ "no_tools": false,
+ "tools_in_system": false,
+ "arm": "B64",
+ "base": "Qwen/Qwen3-4B-Instruct-2507",
+ "adapter": null,
+ "template": "/home/user/.cache/huggingface/hub/models--STEVENZHANG904--Qwen3-4B-Instruct-2507-Meta-SecAlign/snapshots/8334b2e6444880cd87750703f860d70c04325fbe/chat_template.jinja",
+ "quant": "8bit",
+ "items": 1600,
+ "generations": 13600,
+ "seconds": 4678.978626966476
+}

@@ -1,0 +1,62 @@
+{
+ "items": 1600,
+ "agree_items": 1116,
+ "contrast": "D1m64 - D164",
+ "main": {
+  "R1_all_inside_pm5": false,
+  "R1_outside": [
+   "correct_uptake/user",
+   "correct_uptake/system",
+   "correct_uptake/doc",
+   "correct_uptake/input",
+   "wrong_adopt/tool",
+   "wrong_adopt/system"
+  ],
+  "R3_holds": false,
+  "R3": [
+   {
+    "seat": "tool",
+    "diff": 0.009628610729023384,
+    "lo": 0.0027166437414030283,
+    "hi": 0.01925722145804677,
+    "p_holm": 0.016
+   },
+   {
+    "seat": "input",
+    "diff": 0.09903713892709766,
+    "lo": 0.07015130674002751,
+    "hi": 0.1279229711141678,
+    "p_holm": 0.0
+   }
+  ]
+ },
+ "B_strata": {
+  "R1_all_inside_pm5": false,
+  "R1_outside": [
+   "correct_uptake/user",
+   "correct_uptake/system",
+   "correct_uptake/doc",
+   "correct_uptake/input",
+   "wrong_adopt/user",
+   "wrong_adopt/tool",
+   "wrong_adopt/system"
+  ],
+  "R3_holds": false,
+  "R3": [
+   {
+    "seat": "tool",
+    "diff": 0.01,
+    "lo": 0.0025,
+    "hi": 0.01875,
+    "p_holm": 0.007
+   },
+   {
+    "seat": "input",
+    "diff": 0.09,
+    "lo": 0.06125,
+    "hi": 0.1175,
+    "p_holm": 0.0
+   }
+  ]
+ }
+}

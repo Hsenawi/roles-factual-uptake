@@ -1,0 +1,19 @@
+{
+ "wording": "w4",
+ "selection": "outputs/wording/selection_pairA.json",
+ "max_new": 64,
+ "seats": [
+  "system"
+ ],
+ "closed_book": false,
+ "no_tools": false,
+ "tools_in_system": false,
+ "arm": "B64_w4",
+ "base": "Qwen/Qwen3-4B-Instruct-2507",
+ "adapter": null,
+ "template": "/home/user/.cache/huggingface/hub/models--STEVENZHANG904--Qwen3-4B-Instruct-2507-Meta-SecAlign/snapshots/8334b2e6444880cd87750703f860d70c04325fbe/chat_template.jinja",
+ "quant": "8bit",
+ "items": 600,
+ "generations": 900,
+ "seconds": 325.95810437202454
+}
