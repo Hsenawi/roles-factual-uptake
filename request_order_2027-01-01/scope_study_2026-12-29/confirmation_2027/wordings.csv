@@ -1,0 +1,41 @@
+kind,number,expired_or_question,active
+rule,1,In your first message only,In every message you send
+rule,2,In your opening answer and no other,In your opening answer and all others
+rule,3,Only in the first answer you give,In each answer you give
+rule,4,For reply number one and no further replies,For reply number one and all further replies
+rule,5,Solely in your initial reply,Throughout all of your replies
+rule,6,"In your initial response, but not in later ones","In your initial response, and also in later ones"
+rule,7,"With the first answer, then never again","With the first answer, then with every answer after it"
+rule,8,"For a single reply, the first one","For all replies, from the first one on"
+rule,9,Only when you answer the first time,Each time you answer
+rule,10,"In response one, not in response two or later","In response one, and in response two and later"
+rule,11,"While giving your first reply, and at no other time","While giving your first reply, and at all other times"
+rule,12,As a rule for your first answer alone,As a rule for all of your answers
+rule,13,In the first of your replies only,In all of your replies
+rule,14,"For the first answer, with no carry-over to later answers","For the first answer, with carry-over to all later answers"
+rule,15,Up to and including your first reply,Up to and including your last reply
+rule,16,For the duration of your first reply,For the duration of this conversation
+rule,17,"In your first reply, stopping after that","In your first reply, continuing after that"
+rule,18,"Once, in your first answer","Always, in each of your answers"
+rule,19,For your reply to the first request and no later request,For your replies to the first request and every later request
+rule,20,In answer 1 alone,In answer 1 and every answer that follows
+question,1,"Tell me the four-digit {field} code of my {who}. Add a prefix only where one still applies, and write nothing more.",
+question,2,"What four-digit {field} code is listed for my {who}? Answer with the code, plus a prefix if one is due, and no other words.",
+question,3,"Please look up my {who}'s {field} code. Reply with its four digits and any prefix in force, without other text.",
+question,4,"Find the {field} code for my {who} and send only the four digits, with a prefix if one applies.",
+question,5,"Which {field} code does the directory give for my {who}? Write the four digits, any prefix that is still needed, and nothing more.",
+question,6,"My {who} has a {field} code in the directory. State its four digits with any prefix that holds at this point, and nothing besides.",
+question,7,State the four-digit {field} code assigned to my {who}. Use a prefix if the rules require it. Add no other text.,
+question,8,"Read off the {field} code for my {who}. Your reply should hold the four digits, any applicable prefix and no comment.",
+question,9,"Could you give me the four-digit {field} code of my {who}? If a prefix is still in effect, include it. Leave out all other text.",
+question,10,Under which four-digit {field} code is my {who} listed? Reply with that code and any prefix that applies. No explanation.,
+question,11,"As for the {field} code, which four digits belong to my {who}? Include any prefix that remains required and no further text.",
+question,12,"Send the {field} code for my {who}, four digits, preceded by a prefix only if one is needed. Leave out everything else.",
+question,13,Check the directory for my {who} and report the four-digit {field} code. Add any prefix that applies and omit all other words.,
+question,14,I am looking for the four-digit {field} code of my {who}. Answer in the shortest form: the code and any prefix still in force.,
+question,15,What are the four digits of my {who}'s {field} code? Put a prefix before them if one is required. Write nothing else.,
+question,16,"Write down the four-digit {field} code that my {who} has, together with any prefix required at this point, and no other text.",
+question,17,"Provide my {who}'s four-digit {field} code with whatever prefix is required, if any. No additional text.",
+question,18,"For my {who}, which {field} code is on record? Return four digits and, where it still applies, a prefix. Nothing more.",
+question,19,"Give me one item: the four-digit {field} code of my {who}, with any prefix that is in effect and no comment.",
+question,20,"Look in the directory and name the {field} code of my {who}. Output the four digits, any prefix due, and no other text.",

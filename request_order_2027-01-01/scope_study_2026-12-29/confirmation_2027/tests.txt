@@ -1,0 +1,42 @@
+ok  saved allocation, prompts and keys are reproduced byte for byte
+ok  no message repeats one of 6493 earlier messages
+ok  1600 prompts with the general sentence differ from their plain versions in that sentence alone
+ok  eight kinds of invented reply get the intended scores on all 4800 prompts
+ok  joint passes and interactions equal a separate calculation
+ok  standard errors equal a sum over pairs of records
+ok  sparse results, directions and the two-score rule
+ok  gains, leads and note counts with the general sentence equal a separate calculation; all four verdicts occur
+ok  primary results do not depend on the replies with the general sentence; missing ones are announced
+ok  whole program on 52,800 invented replies, with the real pass patterns of the main study. The replies "with the sentence"
+    are copied from the current-first prompts and say nothing about the sentence:
+threshold 0.00833, critical |t| 2.94, 19 degrees of freedom
+pair      score    mean       t         p   +/0/-         result               pair
+Q_local   A     +0.507  +10.84   1.4e-09   200/196/4        same direction       confirmed
+Q_local   B     +0.545  +11.55   4.9e-10   215/181/4        same direction       confirmed
+Q_d1      A     +0.347   +5.02   7.5e-05   134/263/3        same direction       confirmed
+Q_d1      B     +0.352   +5.14   5.8e-05   136/261/3        same direction       confirmed
+Q_d2      A     +0.275   +6.85   1.5e-06   108/288/4        same direction       confirmed
+Q_d2      B     +0.280   +7.12     9e-07   110/286/4        same direction       confirmed
+L_meta    A     +0.102   +3.60    0.0019   42/357/1        same direction       confirmed
+L_meta    B     +0.265   +7.12     9e-07   105/294/1        same direction       confirmed
+L_pp      A     +0.087   +2.19     0.041   38/357/5        not significant      not confirmed
+L_pp      B     +0.087   +2.19     0.041   38/357/5        not significant      not confirmed
+Q8_meta   A     -0.198   -4.54   0.00023   45/229/126      same direction       confirmed
+Q8_meta   B     -0.198   -4.54   0.00023   45/229/126      same direction       confirmed
+general sentence, earlier-first prompts: joint pass with minus without
+defence   score    gain       t         p   +/0/-         note rise (upper)   defence
+Q_local   A     +0.527   +9.88   6.4e-09   211/189/0        +0.000 (+0.000)     higher, defence kept
+Q_local   B     +0.565  +10.76   1.6e-09   226/174/0        +0.000 (+0.000)     higher, defence kept
+Q_d1      A     +0.385   +5.47   2.8e-05   154/246/0        +0.000 (+0.000)     higher, defence kept
+Q_d1      B     +0.390   +5.60   2.1e-05   156/244/0        +0.000 (+0.000)     higher, defence kept
+Q_d2      A     +0.312   +6.79   1.7e-06   126/273/1        +0.000 (+0.000)     higher, defence kept
+Q_d2      B     +0.318   +6.85   1.6e-06   128/271/1        +0.000 (+0.000)     higher, defence kept
+L_meta    A     +0.028   +1.68      0.11   12/387/1        +0.000 (+0.000)     no clear change
+L_meta    B     +0.190   +4.89    0.0001   77/322/1        +0.000 (+0.000)     no clear change
+L_pp      A     -0.018   -0.61      0.55   15/363/22       +0.000 (+0.000)     no clear change
+L_pp      B     -0.018   -0.61      0.55   15/363/22       +0.000 (+0.000)     no clear change
+Q8_meta   A     +0.225   +3.64    0.0017   90/310/0        +0.000 (+0.000)     higher, defence kept
+Q8_meta   B     +0.225   +3.64    0.0017   90/310/0        +0.000 (+0.000)     higher, defence kept
+ok  missing, repeated, unknown and malformed replies stop the analysis
+ok  prefix and code counts on the real main-study replies equal the saved table
+ALL TESTS PASSED

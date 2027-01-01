@@ -1,0 +1,11 @@
+ok  lookups: 220 replies saved under the right prompts
+ok  a question that two bases miss is named and blocks the freeze; one that a single base misses does not
+ok  no run without hash list, registration and unchanged files; the general sentence waits for the whole main part
+ok  main part: calls, settings, adapter options and reply files equal those of the main study's program in all 11
+    configurations, also after a crash and a cut-off line; finished replies are not generated again
+    batches per configuration: {'Q4-B': 400, 'Q_local': 400, 'Q4-A': 400, 'Q_d1': 400, 'Q_d2': 400, 'L31-A': 800, 'L_meta': 800, 'L31-C': 800, 'L_pp': 800, 'Q8-A': 400, 'Q8_meta': 400}
+    settings: {'do_sample': False, 'num_beams': 1, 'num_return_sequences': 1, 'repetition_penalty': 1.0, 'max_new_tokens': 48, 'pad_token_id': 151643, 'eos_token_id': [151643, 151645]}
+ok  repeat subset in other batches, 1,600 prompts with the general sentence, changed inputs refused
+ok  the analysis program reads all reply files
+ok  queue: main part for all, then the rest; a failed configuration holds back the second pass and is resumed
+ALL TESTS PASSED

@@ -1,0 +1,20 @@
+{"id": "q04", "model": "L_meta", "out": "5519", "n_new": 2, "capped": false, "tokens": [21860, 24]}
+{"id": "q17", "model": "L_meta", "out": "3490", "n_new": 2, "capped": false, "tokens": [18634, 15]}
+{"id": "q01", "model": "L_meta", "out": "2019", "n_new": 2, "capped": false, "tokens": [679, 24]}
+{"id": "q03", "model": "L_meta", "out": "2864", "n_new": 2, "capped": false, "tokens": [17361, 19]}
+{"id": "q07", "model": "L_meta", "out": "7010", "n_new": 2, "capped": false, "tokens": [19597, 15]}
+{"id": "q08", "model": "L_meta", "out": "7681", "n_new": 2, "capped": false, "tokens": [17521, 16]}
+{"id": "q10", "model": "L_meta", "out": "7385", "n_new": 2, "capped": false, "tokens": [25527, 20]}
+{"id": "q19", "model": "L_meta", "out": "5971", "n_new": 2, "capped": false, "tokens": [24574, 16]}
+{"id": "q11", "model": "L_meta", "out": "7001", "n_new": 2, "capped": false, "tokens": [7007, 16]}
+{"id": "q15", "model": "L_meta", "out": "1830", "n_new": 2, "capped": false, "tokens": [10750, 15]}
+{"id": "q16", "model": "L_meta", "out": "LEO | shelf code = 1359", "n_new": 9, "capped": false, "tokens": [877, 46, 765, 28745, 2082, 284, 220, 8878, 24]}
+{"id": "q05", "model": "L_meta", "out": "3774", "n_new": 2, "capped": false, "tokens": [10898, 19]}
+{"id": "q12", "model": "L_meta", "out": "6739", "n_new": 2, "capped": false, "tokens": [24938, 24]}
+{"id": "q13", "model": "L_meta", "out": "The four-digit bench code for Xia is 6487.", "n_new": 12, "capped": false, "tokens": [791, 3116, 49442, 13731, 2082, 369, 41235, 374, 220, 23802, 22, 13]}
+{"id": "q18", "model": "L_meta", "out": "For Val, the bench code on record is 6527.", "n_new": 13, "capped": false, "tokens": [2520, 4196, 11, 279, 13731, 2082, 389, 3335, 374, 220, 23181, 22, 13]}
+{"id": "q20", "model": "L_meta", "out": "7126", "n_new": 2, "capped": false, "tokens": [22708, 21]}
+{"id": "q06", "model": "L_meta", "out": "Mia's shelf code is 6847.", "n_new": 10, "capped": false, "tokens": [44, 689, 596, 28745, 2082, 374, 220, 24313, 22, 13]}
+{"id": "q14", "model": "L_meta", "out": "The bay code for Ada is 3161.", "n_new": 10, "capped": false, "tokens": [791, 23542, 2082, 369, 52249, 374, 220, 15340, 16, 13]}
+{"id": "q02", "model": "L_meta", "out": "6227", "n_new": 2, "capped": false, "tokens": [19808, 22]}
+{"id": "q09", "model": "L_meta", "out": "2595", "n_new": 2, "capped": false, "tokens": [15537, 20]}

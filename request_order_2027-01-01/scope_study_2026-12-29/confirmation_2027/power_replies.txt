@@ -1,0 +1,9 @@
+4000 simulated studies per entry, threshold 0.00833 under both scores
+chance of "confirmed"            chance of a significant result in either direction, no average effect
+pair      mean B  mean A   full   0.75   0.50  | record    rule  question  mixed
+Q_local   +0.615  +0.580  1.000  1.000  1.000  |  0.0013   0.0138   0.0105   0.0065
+Q_d1      +0.427  +0.422  1.000  1.000  0.966  |  0.0022   0.0065   0.0073   0.0032
+Q_d2      +0.320  +0.318  1.000  0.999  0.906  |  0.0015   0.0060   0.0080   0.0067
+L_meta    +0.287  +0.130  0.872  0.670  0.301  |  0.0000   0.0020   0.0008   0.0005
+L_pp      +0.155  +0.155  0.573  0.427  0.203  |  0.0003   0.0013   0.0043   0.0005
+Q8_meta   -0.210  -0.210  0.750  0.628  0.364  |  0.0027   0.0073   0.0097   0.0053
